@@ -1,0 +1,1020 @@
+@font-face {
+    font-family: "Hesabfa Vazirmatn";
+    src: url("../fonts/vazirmatn.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Limit the page layout to Hesabfa screens, excluding the WooCommerce product editor. */
+.hesabfa-page {
+    --hf-navy: #193951;
+    --hf-text: #20394c;
+    --hf-muted: #51677a;
+    --hf-line: #d8e1e8;
+    --hf-accent: #006e74;
+    --hf-gold: #ffb800;
+    --hf-pad: clamp(16px, 2vw, 26px);
+    max-width: 1320px;
+    margin: 20px auto 32px;
+    padding-inline-end: 20px;
+    color: var(--hf-text);
+    font: 14px/1.85 "Hesabfa Vazirmatn", Tahoma, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.hesabfa-page :is(button, .button, .button-primary, input, select, textarea) {
+    font-family: inherit;
+}
+
+.hesabfa-page :is(p, li, .description, .form-table td, .form-table th, .form-table td p, .form-table td fieldset label) {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hesabfa-page :is(h1, h2, h3, .form-table th, .widefat th, .widefat td) {
+    font-family: inherit;
+    color: var(--hf-text);
+}
+
+.hesabfa-page :is(a, summary) { color: var(--hf-accent); }
+.hesabfa-page summary { font-weight: 600; cursor: pointer; }
+.hesabfa-page .hesabfa-icon { flex-shrink: 0; }
+.hesabfa-page :focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 3px; }
+
+.hesabfa-header, .hesabfa-header a, .hesabfa-header-actions, .hesabfa-nav, .hesabfa-nav a {
+    display: flex;
+    align-items: center;
+}
+
+.hesabfa-page .hesabfa-header {
+    padding: 13px var(--hf-pad);
+    background: var(--hf-navy);
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 14px;
+}
+
+.hesabfa-page .hesabfa-header:has(+ .hesabfa-nav-toggle) { border-radius: 14px 14px 0 0; }
+
+.hesabfa-header a, .hesabfa-nav a {
+    text-decoration: none;
+    gap: 8px;
+    font-weight: 550;
+}
+
+.hesabfa-page .hesabfa-header a { color: #fff; }
+.hesabfa-page .hesabfa-header a:hover { color: #ffe095; }
+.hesabfa-page .hesabfa-header a:focus-visible { outline-color: var(--hf-gold); }
+.hesabfa-header-logo picture { display: flex; flex: none; }
+.hesabfa-header-logo img { display: block; width: 102px; height: auto; }
+
+#woocommerce-product-data ul.wc-tabs li.hesabfa_tab a::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    background: url("../img/logo.png?ver=2") no-repeat center / contain;
+}
+
+@media print {
+    .hesabfa-page .hesabfa-header { background: white; }
+    .hesabfa-page .hesabfa-header-actions { display: none; }
+    .hesabfa-page .hesabfa-header-logo span { color: var(--hf-navy); }
+}
+
+.hesabfa-header-logo span {
+    border-inline-start: 1px solid #ffffff52;
+    margin-inline-start: 8px;
+    padding-inline-start: 16px;
+    color: #dceaf1;
+}
+
+.hesabfa-header-actions { gap: 22px; }
+.hesabfa-header-actions a:last-child {
+    border: 1px solid #ffffff61;
+    border-radius: 7px;
+    padding: 6px 14px;
+}
+
+.hesabfa-header-actions a:last-child svg { width: 16px; }
+
+.hesabfa-nav-toggle { display: none; }
+.hesabfa-nav {
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid var(--hf-line);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    margin-bottom: 20px;
+}
+
+.hesabfa-page .hesabfa-nav a {
+    padding: 14px 8px 11px;
+    border-bottom: 3px solid transparent;
+    color: var(--hf-muted);
+    justify-content: center;
+}
+.hesabfa-nav a:hover, .hesabfa-shortcuts a:hover { background: #f2f9f9; }
+.hesabfa-page .hesabfa-nav a[aria-current] {
+    border-color: var(--hf-gold);
+    color: var(--hf-navy);
+    font-weight: 800;
+}
+
+.hesabfa-page .hesabfa-card {
+    min-width: 0;
+    margin-block: 16px;
+    padding: var(--hf-pad);
+    background: #fff;
+    border: 1px solid var(--hf-line);
+    border-radius: 13px;
+}
+
+.hesabfa-page .hesabfa-card-title, .hesabfa-page .hesabfa-tab-page-title {
+    display: block;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 750;
+    margin: 0 0 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hf-line);
+}
+
+/* Connection form and business details */
+.hesabfa-home {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+    gap: 18px;
+}
+
+.hesabfa-page .hesabfa-home .hesabfa-card { margin: 0; }
+
+.hesabfa-page .hesabfa-connection {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.hesabfa-connection-intro {
+    background: #eff8f8 url("../img/store-link.svg") no-repeat left var(--hf-pad) center / 27% auto;
+    padding: var(--hf-pad) var(--hf-pad) var(--hf-pad) 34%;
+    border-radius: 13px 13px 0 0;
+}
+
+.hesabfa-page .hesabfa-connection-intro h1 {
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.6;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hesabfa-connection-intro p { margin: 6px 0 0; color: #425e6a; }
+.hesabfa-connection form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px var(--hf-pad) 0;
+}
+
+.hesabfa-page .hesabfa-connection .form-table th { width: 24%; }
+.hesabfa-connection .forminp-secret input { letter-spacing: 2px; }
+.hesabfa-page .hesabfa-connection .hesabfa-secret-saved { color: #127352; margin-top: 5px; font-size: 13px; }
+.hesabfa-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.hesabfa-side ol { padding-inline-start: 18px; margin: 0; }
+.hesabfa-side li::marker { color: var(--hf-accent); font-weight: bold; }
+.hesabfa-page .hesabfa-side .hesabfa-stats { display: block; }
+.hesabfa-side .hesabfa-stat { flex-direction: row; justify-content: space-between; padding: 6px 0; }
+.hesabfa-side .hesabfa-stat-value { text-align: end; }
+.hesabfa-shortcuts { flex: 1; }
+
+.hesabfa-page .hesabfa-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--hf-text);
+    font-weight: 550;
+    padding-block: 8px;
+}
+.hesabfa-shortcuts a svg { color: var(--hf-accent); }
+.hesabfa-shortcuts a svg:last-child { margin-inline-start: auto; width: 16px; color: var(--hf-muted); }
+.hesabfa-page:dir(ltr) .hesabfa-shortcuts a svg:last-child { transform: rotate(180deg); }
+
+.hesabfa-page .hesabfa-reminder {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff7e5;
+    color: #674808;
+}
+.hesabfa-reminder svg { margin-top: 3px; }
+.hesabfa-page .hesabfa-tools { padding-block: 16px; }
+.hesabfa-page .hesabfa-tools summary { color: var(--hf-text); }
+.hesabfa-tools .button, .hesabfa-hooks ~ .button { margin-block: 4px; }
+.hesabfa-admin-ui .hand { cursor: pointer; }
+
+.hesabfa-admin-ui .hesabfa-tips {
+    background: #f5f8fa;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    color: var(--hf-muted);
+}
+
+.hesabfa-admin-ui .hesabfa-tips-title {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #1d2327;
+}
+
+.hesabfa-admin-ui .hesabfa-tips ul {
+    margin: 0;
+    padding-inline-start: 18px;
+    list-style-type: square;
+}
+
+.hesabfa-admin-ui .hesabfa-tips li {
+    margin-bottom: 4px;
+}
+
+.hesabfa-admin-ui .hesabfa-tips li:last-child {
+    margin-bottom: 0;
+}
+
+.hesabfa-admin-ui .alert {
+    background: #fff !important;
+    border: 1px solid #dcdcde !important;
+    border-inline-start: 4px solid #72aee6 !important;
+    border-radius: 2px !important;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .04) !important;
+    padding: 10px 14px !important;
+}
+
+.hesabfa-admin-ui .alert-warning {
+    border-inline-start-color: #dba617 !important;
+}
+
+.hesabfa-admin-ui .alert-danger {
+    border-inline-start-color: #d63638 !important;
+}
+
+.hesabfa-admin-ui .alert-success {
+    border-inline-start-color: #00a32a !important;
+}
+
+.hesabfa-admin-ui .alert-info {
+    border-inline-start-color: #72aee6 !important;
+}
+
+.hesabfa-admin-ui .hesabfa-bold {
+    font-weight: bold;
+}
+
+.hesabfa-admin-ui .hesabfa-plugin-tutorial-chapter {
+    color: dimgray;
+    font-weight: bold;
+    border-bottom: 1px solid silver;
+    margin-bottom: 5px;
+    padding-bottom: 10px;
+    margin-top: 10px;
+}
+
+.hesabfa-admin-ui .hesabfa-plugin-tutorial-chapter:hover {
+    color: dodgerblue;
+    cursor: pointer;
+}
+
+/* WordPress form and button styles are scoped to these plugin screens. */
+.hesabfa-page .form-table {
+    margin: 0;
+    table-layout: fixed;
+}
+
+.hesabfa-page .form-table th, .hesabfa-page .form-table td {
+    padding: 16px 0;
+    vertical-align: top;
+}
+
+.hesabfa-page .form-table th {
+    width: 25%;
+    padding-inline-end: 22px;
+    font-weight: 650;
+}
+
+.hesabfa-page .form-table td { color: var(--hf-muted); }
+.hesabfa-page .form-table tr + tr { border-top: 1px solid #e9eef2; }
+.hesabfa-page .form-table fieldset + fieldset { margin-top: 10px; }
+.hesabfa-page .form-table label { cursor: pointer; }
+.hesabfa-page .form-table .forminp-checkbox fieldset label { margin: 0; }
+.hesabfa-page .form-table .forminp-checkbox fieldset { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+.hesabfa-page .form-table .forminp-checkbox .hesabfa-help { align-self: center; flex-shrink: 0; }
+.hesabfa-page :is(.input-text, .input-select, select, textarea, input[type="text"], input[type="number"], input[type="date"], input[type="search"], input[type="password"]) {
+    border: 1px solid #abbecb;
+    border-radius: 7px;
+    padding-block: 5px;
+    line-height: 1.65;
+    min-height: 39px;
+    font-size: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: var(--hf-text);
+}
+
+.hesabfa-page input:not([type=radio], [type=checkbox], [type=submit]) { padding-inline: 12px; }
+.hesabfa-page .form-table :is(.input-text, .input-select, select) {
+    display: block;
+    width: min(100%, 450px);
+    margin: 0 0 5px;
+}
+.hesabfa-page .hesabfa-connection .input-text { width: 100%; margin: 0; }
+.hesabfa-page :is(input, select, textarea):focus {
+    border-color: var(--hf-accent);
+    box-shadow: 0 0 0 3px #006e7424;
+    outline: 2px solid transparent;
+}
+
+.hesabfa-page :is(.button, .button-primary) {
+    padding: 6px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 38px;
+    line-height: 1.75;
+    border: 1px solid #afc4ce;
+    color: #215066;
+    background: #fff;
+    white-space: normal;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.hesabfa-page .button:hover { background: #eff7f8; border-color: var(--hf-accent); color: var(--hf-accent); }
+.hesabfa-page .button-primary, .hesabfa-page .hesabfa-log-history .active {
+    background: var(--hf-accent);
+    border-color: var(--hf-accent);
+    color: #fff;
+}
+
+.hesabfa-page .button-primary:hover { background: #03575c; border-color: #03575c; color: #fff; }
+.hesabfa-page .button.hesabfa-btn-danger { color: #ae282e; border-color: #e1aaae; background: #fff; }
+.hesabfa-page .button.hesabfa-btn-danger:hover { background: #fff2f2; border-color: #ae282e; }
+.hesabfa-page .button:disabled { cursor: not-allowed; }
+.hesabfa-page .hesabfa-action-desc { margin-block: 0 12px; color: var(--hf-muted); }
+.hesabfa-page .submit, .hesabfa-save-row {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--hf-line);
+    background: #fff;
+    margin: 10px 0 0;
+}
+
+.hesabfa-page :is(input, select, .hesabfa-help) { scroll-margin-block: 90px; }
+.hesabfa-page .hesabfa-connection .submit { margin-top: auto; }
+.hesabfa-page .hesabfa-unsaved, #hesabfa-code-feedback { color: #86560b; }
+#hesabfa-code-feedback.is-saved { color: #0a674b; }
+.hesabfa-page .submit .button-primary { padding-inline: 24px; flex-shrink: 0; }
+.hesabfa-page .notice {
+    border-radius: 7px;
+    box-shadow: none;
+    margin: 14px 0;
+}
+.hesabfa-page .notice-info { border-inline-start-color: var(--hf-accent); }
+.hesabfa-page .notice-warning { border-inline-start-color: #d99b13; }
+
+.hesabfa-admin-ui .table-wrapper {
+    max-height: 400px;
+    overflow: auto;
+    scroll-padding-top: 50px;
+    display: block;
+}
+
+.hesabfa-admin-ui .table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hesabfa-admin-ui .table-wrapper thead tr {
+    position: sticky;
+    top: 0;
+    background: #f9f9f9;
+    z-index: 2;
+}
+
+.hesabfa-admin-ui .hesabfa-log-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+    align-items: flex-end;
+}
+
+.hesabfa-admin-ui .hesabfa-log-toolbar .hesabfa-log-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hesabfa-admin-ui .hesabfa-log-toolbar label {
+    font-weight: bold;
+    font-size: 12px;
+    color: dimgray;
+}
+
+.hesabfa-admin-ui .hesabfa-log-history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hesabfa-admin-ui .hesabfa-log-history button {
+    cursor: pointer;
+}
+
+.hesabfa-admin-ui .hesabfa-log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.hesabfa-admin-ui .hesabfa-log-search {
+    min-width: min(260px, 100%);
+    max-width: 100%;
+}
+
+.hesabfa-admin-ui .hesabfa-log-count {
+    color: dimgray;
+    font-size: 12px;
+}
+
+.hesabfa-admin-ui .hesabfa-log-table-wrapper {
+    max-height: 600px;
+    direction: ltr;
+    text-align: left;
+}
+
+.hesabfa-admin-ui .hesabfa-log-table-wrapper td, .hesabfa-admin-ui .hesabfa-log-table-wrapper th {
+    vertical-align: top;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.hesabfa-admin-ui .hesabfa-log-message {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hesabfa-admin-ui .hesabfa-log-table-wrapper tbody tr:nth-child(even):not(.hesabfa-log-row-error):not(.hesabfa-log-row-warning) {
+    background-color: #f9f9f9;
+}
+
+.hesabfa-admin-ui .hesabfa-empty-state {
+    text-align: center;
+    color: dimgray;
+    padding: 30px 10px;
+}
+
+.hesabfa-setup-tips {
+    background: #f4fafb;
+    border: 1px solid var(--hf-line);
+    border-radius: 10px;
+    padding: 12px 18px;
+}
+.hesabfa-setup-tips ul { padding-inline-start: 18px; list-style: disc; }
+.hesabfa-page .hesabfa-tab-content .hesabfa-stats { grid-template-columns: 1fr; margin-bottom: 12px; }
+.hesabfa-page .hesabfa-log-meta { margin-block: 16px; }
+
+.hesabfa-page .hesabfa-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: 14px;
+}
+
+.hesabfa-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.hesabfa-stat-label { color: var(--hf-muted); }
+.hesabfa-stat-value { font-weight: 700; color: var(--hf-accent); }
+.hesabfa-page:not(:has(.hesabfa-home)) .hesabfa-stat-value { font-size: 20px; }
+
+.hesabfa-admin-ui .hesabfa-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px 20px;
+    margin-top: 4px;
+}
+
+.hesabfa-admin-ui .hesabfa-performance-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+
+.hesabfa-admin-ui .hesabfa-performance-label {
+    color: dimgray;
+    font-size: 12px;
+}
+
+.hesabfa-admin-ui .hesabfa-performance-item strong {
+    color: #2271b1;
+    font-size: 16px;
+}
+
+.hesabfa-admin-ui .hesabfa-progress {
+    display: none;
+    height: 6px;
+    max-width: 400px;
+    margin: 6px 0 10px;
+    background: #f0f0f1;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.hesabfa-admin-ui .hesabfa-progress-bar {
+    height: 100%;
+    width: 0;
+    background: #00a32a;
+    transition: width .2s ease;
+}
+
+.hesabfa-page #exportProductsProgress {
+    height: 10px;
+    margin-block: 12px 6px;
+}
+
+.hesabfa-page #exportProductsStatus {
+    margin-block: 0 12px;
+    font-weight: 500;
+    color: var(--hf-text);
+}
+
+.hesabfa-admin-ui .hesabfa-progress-bar.hesabfa-waiting {
+    min-width: 35%;
+    background: #2271b1;
+    animation: hesabfa-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes hesabfa-wait {
+    from { margin-inline-start: 0; }
+    to { margin-inline-start: 65%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hesabfa-admin-ui .hesabfa-waiting { animation: none; }
+}
+
+.hesabfa-admin-ui .hesabfa-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+    background: #f0f0f1;
+    color: #1d2327;
+}
+
+.hesabfa-admin-ui .hesabfa-badge-warning {
+    background: #f7e5b7;
+    color: #6a5104;
+}
+
+.hesabfa-admin-ui .hesabfa-log-row-error {
+    background-color: #fcf0f1 !important;
+}
+
+.hesabfa-admin-ui .hesabfa-log-row-warning {
+    background-color: #fef8ee !important;
+}
+
+.hesabfa-admin-ui .hesabfa-two-col {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin: 12px 0;
+    align-items: flex-start;
+}
+
+.hesabfa-admin-ui .hesabfa-two-col-label {
+    font-weight: bold;
+    min-width: 220px;
+}
+
+.hesabfa-admin-ui .hesabfa-two-col-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hesabfa-admin-ui .d-none { display: none !important; }  .hesabfa-admin-ui .d-block { display: block !important; }  .hesabfa-admin-ui .d-inline { display: inline !important; }  .hesabfa-admin-ui .d-inline-block { display: inline-block !important; }  .hesabfa-admin-ui .d-flex { display: flex !important; }  .hesabfa-admin-ui .mt-0 { margin-top: 0 !important; }  .hesabfa-admin-ui .mt-1 { margin-top: 4px !important; }  .hesabfa-admin-ui .mt-2 { margin-top: 8px !important; }  .hesabfa-admin-ui .mt-3 { margin-top: 12px !important; }  .hesabfa-admin-ui .mt-4 { margin-top: 16px !important; }  .hesabfa-admin-ui .mb-0 { margin-bottom: 0 !important; }  .hesabfa-admin-ui .mb-1 { margin-bottom: 4px !important; }  .hesabfa-admin-ui .mb-2 { margin-bottom: 8px !important; }  .hesabfa-admin-ui .my-2 { margin-top: 8px !important; margin-bottom: 8px !important; }  .hesabfa-admin-ui .my-3 { margin-top: 12px !important; margin-bottom: 12px !important; }  .hesabfa-admin-ui .py-2 { padding-top: 8px !important; padding-bottom: 8px !important; }  .hesabfa-admin-ui .fw-bold { font-weight: bold !important; }
+.hesabfa-admin-ui .text-info { color: #2271b1 !important; }  .hesabfa-admin-ui .text-dark { color: #1d2327 !important; }
+
+.hesabfa-admin-ui .hesabfa-help {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-start: 6px;
+    cursor: help;
+    outline: none;
+    line-height: 1;
+}
+
+.hesabfa-admin-ui .hesabfa-help .hesabfa-help-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #dcdcde;
+    color: #50575e;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    transition: background-color .15s, color .15s;
+}
+
+.hesabfa-admin-ui .hesabfa-help:hover .hesabfa-help-icon, .hesabfa-admin-ui .hesabfa-help:focus .hesabfa-help-icon {
+    background: #2271b1;
+    color: #fff;
+}
+
+.hesabfa-admin-ui .hesabfa-help:focus-visible .hesabfa-help-icon {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+.hesabfa-admin-ui .hesabfa-help .hesabfa-help-box {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    inset-inline-start: -8px;
+    z-index: 100000;
+    width: max-content;
+    max-width: min(300px, 85vw);
+    box-sizing: border-box;
+    padding: 8px 10px;
+    background: #1d2327;
+    color: #fff;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.8;
+    text-align: start;
+    white-space: normal;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    display: none;
+    pointer-events: none;
+}
+
+.hesabfa-admin-ui .hesabfa-help .hesabfa-help-box::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 12px;
+    border: 6px solid transparent;
+    border-top-color: #1d2327;
+}
+
+.hesabfa-admin-ui .hesabfa-help:hover .hesabfa-help-box, .hesabfa-admin-ui .hesabfa-help:focus .hesabfa-help-box {
+    display: block;
+}
+
+.hesabfa-help-box { transform: translateX(var(--hf-shift, 0px)); }
+.hesabfa-help-box::after { transform: translateX(calc(-1 * var(--hf-shift, 0px))); }
+
+.hesabfa-admin-ui .hesabfa-help .hesabfa-help-box.hesabfa-help-below {
+    bottom: auto;
+    top: calc(100% + 8px);
+}
+
+.hesabfa-admin-ui .hesabfa-help .hesabfa-help-box.hesabfa-help-below::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: #1d2327;
+}
+
+.hesabfa-page .widefat {
+    border: 1px solid var(--hf-line);
+    border-spacing: 0;
+    box-shadow: none;
+    border-radius: 8px;
+}
+
+.hesabfa-page .widefat :is(td, th) {
+    padding: 10px 14px;
+    vertical-align: middle;
+    line-height: 1.7;
+}
+
+.hesabfa-page .widefat thead th {
+    background: #f1f6f8;
+    border-bottom-color: var(--hf-line);
+    font-weight: 650;
+}
+
+.hesabfa-page .widefat tbody tr + tr > * { border-top: 1px solid #e8eef2; }
+.hesabfa-page .widefat.striped tbody tr:nth-child(odd) { background: #fbfcfd; }
+.hesabfa-page .hesabfa-log-table-wrapper td { vertical-align: top; }
+.hesabfa-page .hesabfa-log-message {
+    font-family: Consolas, "Hesabfa Vazirmatn", monospace;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+.hesabfa-tab-content .table-wrapper:not(.hesabfa-log-table-wrapper) table { min-width: 580px; }
+.hesabfa-page .hesabfa-hooks :is(th, td):first-child { width: 12%; }
+.hesabfa-hooks :is(th, td):last-child { width: 18%; }
+.hesabfa-hook-state, .hesabfa-code-state {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--hf-muted);
+    background: #edf1f6;
+    padding: 2px 10px;
+    font-weight: 550;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.hesabfa-hook-state.is-own, .hesabfa-code-state.is-linked { color: #096342; background: #e2f5eb; }
+.hesabfa-product-search, .hesabfa-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.hesabfa-product-search { margin-bottom: 14px; }
+.hesabfa-product-search input[type=search] { width: min(310px, 100%); }
+.hesabfa-product-search span { margin-inline-start: auto; color: var(--hf-muted); }
+.hesabfa-pager { border-top: 1px solid var(--hf-line); padding-top: 16px; margin-top: 0; }
+.hesabfa-manual .table-wrapper { max-height: min(65vh, 650px); }
+.hesabfa-manual .widefat small { color: var(--hf-muted); margin-inline-start: 10px; white-space: nowrap; }
+.hesabfa-manual .widefat tbody th { font-weight: 600; }
+.hesabfa-manual .widefat thead th:first-child { width: 28px; }
+.hesabfa-manual .widefat thead th:nth-child(3) { width: 20%; }
+.hesabfa-manual .widefat thead th:nth-child(4) { width: 110px; }
+.hesabfa-manual .widefat thead th:last-child { width: 140px; }
+.hesabfa-manual .widefat .code-input { width: 124px; text-align: center; font-variant-numeric: tabular-nums; }
+.hesabfa-manual .widefat .code-input[aria-invalid] { border-color: #b32d2e; background: #fff3f4; }
+.hesabfa-manual .widefat tr:focus-within { background: #f1fafb; }
+.is-edited .hesabfa-code-state { background: #fff3cf; color: #7c4e00; }
+#hesabfa-code-feedback.is-error {
+    white-space: pre-line;
+    color: #a41f29;
+    max-height: 25vh;
+    overflow: auto;
+}
+.hesabfa-save-row button { flex-shrink: 0; }
+.hesabfa-page .hesabfa-save-row { margin: 0; }
+.hesabfa-page #hesabfa-comparison { scroll-margin-block-start: 120px; }
+
+#hesabfa-comparison [hidden] {
+    display: none !important;
+}
+
+#hesabfa-comparison .hs-compare-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-block: 12px;
+}
+
+#hesabfa-comparison .hs-compare-counts {
+    background: #f0f6fc;
+    border-inline-start: 3px solid #2271b1;
+    padding: 10px 14px;
+    color: #1d3448;
+}
+
+#hesabfa-comparison .hs-compare-counts b,
+#hs-compare-count {
+    font-weight: 700;
+    margin-inline-start: 5px;
+}
+
+#hs-compare-progress {
+    width: 100%;
+    height: 8px;
+    accent-color: #2271b1;
+}
+
+#hs-compare-grid {
+    overflow-x: auto;
+}
+
+#hs-compare-grid table {
+    min-width: 840px;
+}
+
+#hs-compare-grid :is(td, th) {
+    text-align: start;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+#hs-compare-grid td:nth-child(2) {
+    max-width: 280px;
+    overflow-wrap: anywhere;
+}
+
+#hs-compare-grid td:not(:nth-child(2)) {
+    white-space: nowrap;
+}
+
+#hs-compare-grid .hs-compare-diff {
+    background: #fff4df;
+    color: #793c07;
+    font-weight: 700;
+}
+
+#hs-compare-actions {
+    margin-block: 12px;
+    padding: 12px 14px;
+    border: 1px solid #c3d7e6;
+    background: #f8fbfd;
+    border-radius: 4px;
+}
+
+#hs-compare-actions .hs-compare-line {
+    gap: 8px;
+}
+
+#hs-compare-outcome {
+    color: #174968;
+    font-weight: 600;
+    margin-block: 10px 0;
+}
+
+#hs-compare-grid .hs-compare-review {
+    color: #9e470c;
+    font-weight: 600;
+}
+
+#hs-compare-grid input[type=checkbox] {
+    margin: 0;
+}
+
+/* Allow for the WordPress sidebar while it is expanded. */
+@media (max-width: 1160px) {
+    .hesabfa-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hesabfa-page .hesabfa-nav a { padding-block: 9px 6px; }
+    .hesabfa-page .hesabfa-nav a[aria-current] { background: #fff9e9; }
+    .hesabfa-home { grid-template-columns: minmax(0, 1fr) 288px; }
+    .hesabfa-page .hesabfa-connection .form-table th { width: 28%; }
+    .hesabfa-page .hesabfa-connection-intro { background-size: 25% auto; }
+    .hesabfa-page .hesabfa-connection .form-table td { padding-block: 18px; }
+}
+
+@media (max-width: 850px) {
+    .hesabfa-home { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .hesabfa-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hesabfa-page .hesabfa-nav a { font-size: 13px; gap: 5px; }
+    .hesabfa-page .widefat :is(th, td) { padding-inline: 8px; }
+    .hesabfa-manual .widefat thead th:nth-child(4) { width: 92px; }
+    .hesabfa-manual .widefat thead th:last-child { width: 115px; }
+    .hesabfa-manual .widefat .code-input { width: 110px; }
+}
+
+@media (max-width: 782px) {
+    .hesabfa-page { margin-block-start: 12px; padding-inline-end: 10px; }
+    .hesabfa-page .form-table th, .hesabfa-page .hesabfa-connection .form-table th {
+        width: auto;
+        padding: 12px 0 4px;
+        display: block;
+    }
+    .hesabfa-page .form-table td, .hesabfa-page .hesabfa-connection .form-table td {
+        width: auto;
+        padding: 0 0 12px;
+        display: block;
+    }
+    .hesabfa-page .form-table fieldset { min-width: 0; }
+    .hesabfa-page .form-table :is(.input-text, .input-select, select) { width: 100%; }
+    .hesabfa-page .form-table input[type=checkbox] { margin-block: 0; }
+    .hesabfa-page :is(.button, .button-primary, .input-text, select, input[type=search]) { min-height: 42px; }
+    .hesabfa-page .button + .button { margin-inline-start: 0; }
+    .hesabfa-page .submit, .hesabfa-page .hesabfa-save-row { padding-block: 12px; }
+    .hesabfa-page .hesabfa-side { grid-template-columns: 1fr; }
+    .hesabfa-page .hesabfa-side .hesabfa-stat { flex-direction: row; }
+    .hesabfa-page .hesabfa-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hesabfa-page .hesabfa-stat { justify-content: space-between; }
+    .hesabfa-page .hesabfa-two-col-label { min-width: 0; }
+    .hesabfa-page .table-wrapper .contact_text_input { min-width: 150px; }
+    #hesabfa-log-table, #hesabfa-log-table tbody { display: block; box-sizing: border-box; }
+    #hesabfa-log-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #hesabfa-log-table tbody tr:not([hidden]) { display: block; padding: 12px; border-bottom: 1px solid var(--hf-line); }
+    #hesabfa-log-table tbody tr[hidden] { display: none; }
+    #hesabfa-log-table tbody td { display: block; border: 0; padding: 0; }
+    #hesabfa-log-table tbody td:not(.hesabfa-log-message) { font-size: 12px; color: var(--hf-muted); }
+    #hesabfa-log-table tbody br { display: none; }
+    #hesabfa-log-table tbody td.hesabfa-log-message { margin-top: 5px; }
+    #hesabfa-log-table .hesabfa-log-message br { display: initial; }
+    .hesabfa-page .hesabfa-log-toolbar > * { min-width: 0; max-width: 100%; }
+    .hesabfa-page .hesabfa-log-toolbar .hesabfa-log-field { flex: 1 1 220px; }
+    .hesabfa-page .hesabfa-nav { margin-bottom: 14px; }
+    .hesabfa-page .hesabfa-header-logo span { display: none; }
+}
+
+@media (max-width: 680px) {
+    .hesabfa-page .hesabfa-header { padding: 12px; gap: 6px; }
+    .hesabfa-header-logo img { width: 80px; }
+    .hesabfa-header-actions { gap: 10px; }
+    .hesabfa-header-actions a { font-size: 12px; gap: 4px; }
+    .hesabfa-header-actions a:last-child { padding: 6px 8px; }
+    .hesabfa-header-actions svg { display: none; }
+    .hesabfa-page .hesabfa-nav-toggle:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 16px;
+        background: #fff;
+        color: var(--hf-navy);
+        font-weight: 700;
+        border: 1px solid var(--hf-line);
+        border-top: none;
+        cursor: pointer;
+    }
+    .hesabfa-nav-toggle[aria-expanded=false] { margin-bottom: 14px; border-radius: 0 0 12px 12px; }
+    .hesabfa-nav-toggle:not([hidden])[aria-expanded=false] + .hesabfa-nav { display: none; }
+    .hesabfa-nav-toggle svg:last-child { margin-inline-start: auto; transform: rotate(-90deg); }
+    .hesabfa-nav-toggle[aria-expanded=true] svg:last-child { transform: rotate(90deg); }
+    .hesabfa-page .hesabfa-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hesabfa-page .hesabfa-nav a { padding: 10px; justify-content: start; }
+    .hesabfa-home { margin-top: 14px; }
+    .hesabfa-page .hesabfa-connection-intro { background-size: 25% auto; padding-left: 31%; }
+    .hesabfa-page .hesabfa-connection-intro p { font-size: 13px; }
+    .hesabfa-page .hesabfa-connection-intro h1 { font-size: 18px; }
+    .hesabfa-page .hesabfa-connection form { padding-top: 0; }
+    .hesabfa-page .hesabfa-card-title, .hesabfa-page .hesabfa-tab-page-title { font-size: 17px; }
+    .hesabfa-page .hesabfa-hooks :is(td, th):first-child { width: 50px; }
+    .hesabfa-hooks :is(td, th):last-child { width: 74px; }
+    .hesabfa-hook-state { padding: 2px 5px; white-space: normal; }
+    .hesabfa-page .submit .button-primary { padding-inline: 12px; }
+    .hesabfa-page .hesabfa-unsaved { font-size: 12px; }
+    .hesabfa-page .hesabfa-product-search input[type=search] { width: 100%; }
+    .hesabfa-page .hesabfa-product-search .button { padding-inline: 8px; }
+    .hesabfa-manual .table-wrapper { max-height: none; overflow: visible; }
+    .hesabfa-manual .widefat { border: none; }
+    .hesabfa-manual .widefat thead, .hesabfa-manual .widefat td:first-child:not([colspan]) { display: none; }
+    .hesabfa-manual .widefat tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 110px;
+        gap: 4px;
+        border-top: 1px solid var(--hf-line);
+        padding: 10px 0;
+        align-items: center;
+    }
+    .hesabfa-manual .widefat tbody tr > :is(td, th) { padding: 0; border: none; }
+    .hesabfa-manual .widefat tbody td[colspan] { grid-column: 1 / -1; }
+    .hesabfa-manual .widefat tbody th { grid-column: 1; grid-row: 1; }
+    .hesabfa-manual .widefat tbody td:nth-child(3) { grid-column: 1; grid-row: 2; color: var(--hf-muted); }
+    .hesabfa-manual .widefat tbody td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: center; }
+    .hesabfa-manual .widefat tbody td:nth-child(5) { grid-column: 2; grid-row: 1; }
+    .hesabfa-page .hesabfa-save-row { flex-wrap: wrap; gap: 6px; }
+    .hesabfa-page .hesabfa-save-row .is-error { flex-basis: 100%; }
+    .hesabfa-page #hesabfa_sync_orders input { max-width: 100%; display: block; width: 100%; margin-block: 8px; }
+}
+
+@media (max-width: 420px) {
+    .hesabfa-page .hesabfa-connection-intro { padding: 16px; background-size: 70px auto; background-position: left 12px top 7px; }
+    .hesabfa-page .hesabfa-connection-intro h1 { padding-left: 74px; margin-bottom: 12px; font-size: 17px; }
+}
+
+@media (max-width: 355px) {
+    .hesabfa-page .hesabfa-connection-intro { background-image: none; }
+    .hesabfa-page .hesabfa-connection-intro h1 { padding-left: 0; }
+    .hesabfa-header-logo img { width: 66px; }
+    .hesabfa-header-actions { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hesabfa-page .hesabfa-progress-bar, .hesabfa-page .hesabfa-help-icon { transition: none; }
+}

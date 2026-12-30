@@ -1,0 +1,2291 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Hesabfa Accounting\n"
+"POT-Creation-Date: 2021-01-08 14:20+0330\n"
+"PO-Revision-Date: 2026-08-22 12:00+0330\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.4.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-WPHeader: hesabfa.php\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/class-hesabfa-admin.php:137
+#, php-format
+msgid "Hesabfa Plugin requires the %s to work!"
+msgstr "افزونه حسابفا نیازمند %s است!"
+
+#: admin/class-hesabfa-admin.php:137
+msgid "WooCommerce"
+msgstr "ووکامرس"
+
+#: admin/class-hesabfa-admin.php:146
+msgid ""
+"Hesabfa Plugin need to connect to Hesabfa Accounting, Please check the API "
+"credential!"
+msgstr ""
+"افزونه حسابفا نیازمند\t اتصال به نرم‌افزار حسابداری حسابفا است، لطفا اطلاعات "
+"دسترسی به API حسابفا را بررسی کنید!"
+
+#: admin/class-hesabfa-admin.php:155
+msgid ""
+"Hesabfa Plugin cannot works! because WooCommerce currency in not match with "
+"Hesabfa."
+msgstr ""
+"افزونه حسابفا نمی‌تواند به درستی عمل کند! واحد پول پیش‌فرض ووکامرس با واحد پول "
+"پیش‌فرض حسابفا همخوانی ندارد."
+
+#: admin/class-hesabfa-admin.php:410 admin/class-hesabfa-admin.php:502
+msgid "The new Item code already used for another Item"
+msgstr "این کد قبلا برای کالایی دیگر استفاده شده است."
+
+#: admin/class-hesabfa-admin.php:483
+msgid "Hesabfa base item code"
+msgstr "کد کالای پایه در حسابفا"
+
+#: admin/class-hesabfa-admin.php:485
+msgid ""
+"The base Item code of this product in Hesabfa, if you want to map this product "
+"to another item in Hesabfa, enter the new Item code."
+msgstr ""
+"این فیلد کد کالای پایه در حسابفا است، اگر می‌خواهید این کالا را به کالای دیگری "
+"در حسابفا ارتباط دهید، کد کالای جدید را وارد نمایید."
+
+#: admin/class-hesabfa-admin.php:521
+msgid "Hesabfa variable item code"
+msgstr "کد کالای متغیر در حسابفا"
+
+#: admin/class-hesabfa-admin.php:523
+msgid ""
+"The variable Item code of this product variable in Hesabfa, if you want to map "
+"this product to another item in Hesabfa, enter the new Item code."
+msgstr ""
+"این فیلد کد کالای متغییر در حسابفا است، اگر می‌خواهید این کالا را به کالای "
+"دیگری در حسابفا ارتباط دهید، کد کالای جدید را وارد نمایید."
+
+#: admin/partials/hesabfa-admin-display.php:305
+msgid "Extra Settings"
+msgstr "تنظیمات پیشرفته"
+
+#: admin/partials/hesabfa-admin-display.php:338
+msgid "Sync Last Change ID"
+msgstr "بروزرسانی ID آخرین تغییر"
+
+#: admin/partials/hesabfa-admin-display.php:28
+msgid "Hesabfa Options"
+msgstr "تنظیمات افزونه حسابفا"
+
+#: admin/partials/hesabfa-admin-display.php:28
+msgid "Hesabfa"
+msgstr "حسابفا"
+
+#: admin/partials/hesabfa-admin-display.php:38
+msgid "Home"
+msgstr "خانه"
+
+msgid "Hesabfa settings"
+msgstr "تنظیمات حسابفا"
+
+msgid "WooCommerce integration"
+msgstr "اتصال به ووکامرس"
+
+msgid "Plugin guide"
+msgstr "راهنمای افزونه"
+
+msgid "Open Hesabfa"
+msgstr "ورود به حسابفا"
+
+msgid "Install or delete plugin data"
+msgstr "نصب یا حذف داده‌های افزونه"
+
+msgid "Connect your store to Hesabfa"
+msgstr "اتصال فروشگاه به حسابفا"
+
+msgid "In your Hesabfa business, open Financial settings and select API to copy the key and login token."
+msgstr "در حسابفا، بخش «تنظیمات مالی» کسب‌وکارتان را باز کنید و از صفحهٔ API، کلید و توکن ورود را بردارید."
+
+msgid "Save connection settings"
+msgstr "ذخیره تنظیمات اتصال"
+
+msgid "Business information unavailable"
+msgstr "اطلاعات کسب‌وکار دریافت نشد"
+
+msgid "Check the business plan and API address. If the problem persists, ask your hosting provider to check access to Hesabfa."
+msgstr "طرح کسب‌وکار و آدرس API را بررسی کنید. اگر مشکل ادامه داشت، از پشتیبانی هاست بخواهید دسترسی به حسابفا را بررسی کند."
+
+msgid "Getting started"
+msgstr "مراحل راه‌اندازی"
+
+msgid "Create a Hesabfa account or sign in."
+msgstr "در حسابفا ثبت‌نام کنید یا وارد شوید."
+
+msgid "Choose your business and save its credentials here."
+msgstr "کسب‌وکار را انتخاب و اطلاعات اتصال آن را اینجا ذخیره کنید."
+
+msgid "Review product, invoice and payment settings before syncing."
+msgstr "پیش از همسان‌سازی، تنظیمات محصولات، فاکتور و پرداخت را بررسی کنید."
+
+msgid "Product tools"
+msgstr "ابزارهای محصولات"
+
+msgid "Compare prices and stock"
+msgstr "بررسی مغایرت قیمت و موجودی"
+
+msgid "Link products manually"
+msgstr "اتصال دستی کالاها"
+
+msgid "Duplicate products"
+msgstr "محصولات تکراری"
+
+msgid "Keep product and customer codes and invoice numbers unchanged in Hesabfa. The plugin uses them to match records."
+msgstr "پس از ثبت در حسابفا، کد کالا، کد مشتری و شماره فاکتور را تغییر ندهید. افزونه از این شناسه‌ها برای تطبیق اطلاعات استفاده می‌کند."
+
+msgid "Start date"
+msgstr "تاریخ شروع"
+
+msgid "End date"
+msgstr "تاریخ پایان"
+
+msgid "Enable price or stock updates in product settings"
+msgstr "به‌روزرسانی قیمت یا موجودی را در تنظیمات محصولات فعال کنید."
+
+msgid "Invoice setup tips"
+msgstr "راهنمای ثبت فاکتور و هزینهٔ حمل"
+
+msgid "Payment setup tips"
+msgstr "راهنمای تنظیم حساب و کارمزد پرداخت"
+
+msgid "Log retention and deletion"
+msgstr "نگهداری و حذف فایل‌های گزارش"
+
+msgid "Delete this log file?"
+msgstr "فایل گزارش این تاریخ برای همیشه حذف شود؟"
+
+msgid "Unsaved changes"
+msgstr "تغییرات ذخیره نشده‌اند"
+
+#: admin/partials/hesabfa-admin-display.php:39
+msgid "API"
+msgstr "‏API"
+
+#: admin/partials/hesabfa-admin-display.php:40
+msgid "Catalog"
+msgstr "محصولات"
+
+#: admin/partials/hesabfa-admin-display.php:41
+msgid "Customers"
+msgstr "مشتریان"
+
+#: admin/partials/hesabfa-admin-display.php:42
+msgid "Invoice"
+msgstr "فاکتور"
+
+#: admin/partials/hesabfa-admin-display.php:43
+msgid "Payment Methods"
+msgstr "روش‌های پرداخت"
+
+#: admin/partials/hesabfa-admin-display.php:44
+msgid "Export"
+msgstr "خروجی"
+
+msgid "Import and export data"
+msgstr "ورود و خروج اطلاعات"
+
+#: admin/partials/hesabfa-admin-display.php:45
+msgid "Sync"
+msgstr "همسان‌سازی"
+
+#: admin/partials/hesabfa-admin-display.php:65
+msgid ""
+"Hesabfa Plugin requires the WooCommerce to work!, Please install/activate "
+"woocommerce and try again"
+msgstr ""
+"افزونه حسابفا جهت راه‌اندازی نیاز به ووکامرس دارد! لطفا ووکامرس را نصب/فعال "
+"کنید و مجدد سعی کنید."
+
+#: admin/partials/hesabfa-admin-functions.php:269
+#: admin/partials/hesabfa-admin-functions.php:964
+msgid "Not Defined"
+msgstr "وارد نشده"
+
+#: admin/partials/hesabfa-admin-functions.php:290
+#: admin/partials/hesabfa-admin-functions.php:311
+#: admin/partials/hesabfa-admin-functions.php:332
+#: admin/partials/hesabfa-admin-functions.php:981
+msgid "Customer ID in OnlineStore: "
+msgstr "شناسه مشتری در فروشگاه آن‌لاین:"
+
+#: admin/partials/hesabfa-admin-functions.php:383
+msgid "Guest Customer"
+msgstr "مشتری مهمان"
+
+#: admin/partials/hesabfa-admin-functions.php:402
+msgid "Customer registered as a GuestCustomer."
+msgstr "مشتری به عنوان مهمان ثبت‌نام کرده است."
+
+#. Plugin Name of the plugin/theme
+#: admin/partials/hesabfa-admin-setting.php:44
+msgid "Hesabfa Accounting"
+msgstr "نرم‌افزار حسابداری آنلاین حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:186
+msgid "Enable or Disable Advanced Log"
+msgstr "تب لاگ پیشرفته"
+
+#: admin/partials/hesabfa-admin-setting.php:1455
+msgid "Start ID"
+msgstr "از شناسه (کد کالای ووکامرس)"
+#: admin/partials/hesabfa-admin-setting.php:1456
+msgid "End ID"
+msgstr "تا شناسه (کد کالای ووکامرس)"
+#: admin/partials/hesabfa-admin-setting.php:1456
+msgid "Update Products in Hesabfa based on store with filter"
+msgstr "بروزرسانی محصولات در حسابفا بر اساس فروشگاه در بازه ID مشخص شده"
+
+#: admin/partials/hesabfa-admin-setting.php:189
+msgid "Performance Optimization Settings"
+msgstr "تنظیمات بهینه سازی عملکرد"
+
+#: admin/partials/hesabfa-admin-setting.php:189
+msgid "Disable The Advanced Log"
+msgstr "غیرفعال کردن تب لاگ پیشرفته"
+
+#: admin/partials/hesabfa-admin-setting.php:190
+msgid "Enable The Advanced Log"
+msgstr "فعال کردن تب لاگ پیشرفته"
+
+#: admin/partials/hesabfa-admin-setting.php:45
+msgid ""
+"This module helps connect your (online) store to Hesabfa online accounting "
+"software. By using this module, saving products, contacts, and orders in your "
+"store will also save them automatically in your Hesabfa account. Besides that, "
+"just after a client pays a bill, the receipt document will be stored in "
+"Hesabfa as well. Of course, you have to register your account in Hesabfa "
+"first. To do so, visit Hesabfa at the link here www.hesabfa.com and sign up "
+"for free. After you signed up and entered your account, choose your business, "
+"then in the settings menu/API, you can find the API keys for the business and "
+"import them to the plugin’s settings. Now your module is ready to use."
+msgstr ""
+"این ماژول فروشگاه شما را به نرم افزار حسابداری آنلاین حسابفا متصل می کند. به "
+"وسیله ی این ماژول کالاها، مشتریان و سفارشات شما به محض ثبت در سیستم فروشگاه، "
+"در حسابفا نیز بصورت خودکار ثبت و ذخیره می شوند. همچنین با پرداخت مشتری، سند "
+"دریافت وجه از مشتری نیز در حسابفا ثبت می شود. بدیهی است برای استفاده از این "
+"افزونه باید ابتدا یک حساب کاربری در حسابفا داشته باشید. برای این کار می توانید "
+"به وب سایت حسابفا به آدرس www.hesabfa.com سر بزنید و به رایگان ثبت نام کنید. "
+"پس از ثبت نام در حسابفا و ورود به حساب خود، و سپس ورود به یک کسب و کار، در "
+"قسمت تنظیمات / API می توانید کلید API مربوط به کسب و کار خود را دریافت و در "
+"قسمت تنظیمات این ماژول وارد نمایید. پس از آن ماژول شما آماده استفاده است."
+
+#: admin/partials/hesabfa-admin-setting.php:46
+msgid ""
+"For more information and a full guide to how to use Hesabfa and WooCommerce "
+"Plugin, visit Hesabfa’s website and go to the “Guides and Tutorials” menu."
+msgstr ""
+"برای کسب اطلاعات بیشتر و راهنمای استفاده از حسابفا و افزونه ووکامرس به وب سایت "
+"حسابفا، قسمت راهنما ها و خودآموز ها مراجعه کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:53
+msgid "Catalog Settings"
+msgstr "تنظیمات محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:56
+msgid "Update Price"
+msgstr "به‌روزرسانی قیمت"
+
+#: admin/partials/hesabfa-admin-setting.php:57
+msgid "Update Price after change in Hesabfa"
+msgstr "به‌روزرسانی قیمت بعد از تغییر در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:64
+msgid "Update Quantity"
+msgstr "به‌روزرسانی موجودی"
+
+#: admin/partials/hesabfa-admin-setting.php:65
+msgid "Update Quantity after change in Hesabfa"
+msgstr "به‌روزرسانی موجودی بعد از تغییر در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:240
+msgid "Show Hesabfa ID in Products Page"
+msgstr "نمایش کد حسابفا در صفحه همه محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:240
+msgid "Show Hesabfa Code in Woocommerce Excel Export"
+msgstr "نمایش کد حسابفا در خروجی اکسل ووکامرس"
+
+#: admin/partials/hesabfa-admin-setting.php:679
+msgid "Default Payment Gateway By Using this Option, all Invoices Will Have this Payment Gateway as Their Payment Gateway"
+msgstr "درگاه پرداخت پیش فرض"
+
+#: admin/partials/hesabfa-admin-setting.php:695
+msgid "Default Bank Code"
+msgstr "کد بانک پیش فرض"
+
+#: admin/partials/hesabfa-admin-setting.php:695
+msgid "Custom User Mobile Field"
+msgstr "کد متا فیلد تلفن همراه"
+
+msgid "Delete Old Receipts"
+msgstr "حذف رسید های پیشین"
+
+msgid "Delete Old Receipts When Submiting Invoice"
+msgstr "رسید های ثبت شده پیشین برای هر فاکتور در زمان ثبت فاکتور حذف شوند"
+
+#: admin/partials/hesabfa-admin-setting.php:695
+msgid "Enter the Custom Mobile Field Id(meta code)"
+msgstr "کد متا فیلد تلفن همراه را وارد کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:689
+msgid "Default Bank Name"
+msgstr "نام بانک پیش فرض"
+
+#: admin/partials/hesabfa-admin-setting.php:683
+msgid "Save Default Bank as the Payment Gateway"
+msgstr "بانک پیش فرض به عنوان درگاه پرداخت ذخیره شود"
+
+#: admin/partials/hesabfa-admin-setting.php:684
+msgid "Save Other Payment Methods as the Payment Gateway"
+msgstr "روش های دیگر پرداخت به عنوان درگاه پرداخت ذخیره شود"
+
+#: admin/partials/hesabfa-admin-setting.php:246
+msgid "Set Special Sale as Discount in invoice (uses the regular price at the time of the order)"
+msgstr "ثبت فروش ویژه به عنوان تخفیف در فاکتور (بر اساس قیمت اصلی محصول در زمان ثبت سفارش)"
+
+#: admin/partials/hesabfa-admin-setting.php:693
+msgid "Enter Bank Code"
+msgstr "کد بانک را وارد نمایید"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Enter Bank Name"
+msgstr "نام بانک را وارد نمایید"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Enter Freight Code"
+msgstr "کد هزینه حمل و نقل را وارد نمایید"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Enter Freight Contact Code"
+msgstr "کد شخص حمل کننده را وارد نمایید"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Phone"
+msgstr "تلفن همراه"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "mobile and national code don't match"
+msgstr "تلفن همراه و کد ملی مطابقت ندارند"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Check Customer's mobile and national code"
+msgstr "تطابق تلفن همراه و کد ملی"
+
+msgid "Submit Card Transfer and at Delivery Payment Receipts"
+msgstr "ثبت رسید دریافت برای درگاه های کارت به کارت و پرداخت هنگام دریافت"
+
+msgid "Submit Card Transfer and at Delivery Payment Receipts in Hesabfa"
+msgstr "ثبت رسید دریافت برای درگاه های کارت به کارت و پرداخت هنگام دریافت در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Check the customer's mobile and national code match."
+msgstr "تطابق تلفن همراه و کد ملی از طریق سامانه استعلام حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Contact Code For Freight"
+msgstr "کد حسابفای شخص حمل کننده"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "please enter your Phone"
+msgstr "لطفا تلفن همراه خود را وارد کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:700
+msgid "Save to a Contact's Account"
+msgstr "ذخیره در حساب پرداختنی شخص"
+
+#: admin/partials/hesabfa-admin-setting.php:1642
+msgid "Delete Logs Between These Two Dates"
+msgstr "حذف گزارش‌های این بازه"
+
+#: admin/partials/hesabfa-admin-setting.php:1663
+msgid "Automatically delete log files older than"
+msgstr "حذف خودکار گزارش‌های قدیمی‌تر از"
+
+#: admin/partials/hesabfa-admin-setting.php:1666
+msgid "Disabled"
+msgstr "غیرفعال"
+
+#: admin/partials/hesabfa-admin-setting.php:1669
+msgid "3 days"
+msgstr "3 روز"
+
+#: admin/partials/hesabfa-admin-setting.php:1672
+msgid "5 days"
+msgstr "5 روز"
+
+#: admin/partials/hesabfa-admin-setting.php:1675
+msgid "7 days"
+msgstr "7 روز"
+
+#: admin/partials/hesabfa-admin-setting.php:1633
+msgid "Log History"
+msgstr "تاریخچه لاگ ها"
+#: admin/partials/hesabfa-admin-setting.php:1648
+#: admin/partials/hesabfa-admin-setting.php:1680
+msgid "Delete All Log Files"
+msgstr "حذف همهٔ گزارش‌ها"
+#: admin/partials/hesabfa-admin-setting.php:1613
+msgid "Find Log File"
+msgstr "نمایش گزارش"
+
+#: admin/partials/hesabfa-admin-setting.php:1613
+msgid "Delete"
+msgstr "حذف"
+
+
+msgid "Save invoice for only one person"
+msgstr "ذخیره کل سفارش ها به حساب یک شخص ثابت"
+
+msgid "Invoice Contact Code"
+msgstr "کد شخص ثابت فاکتور"
+
+#: admin/partials/hesabfa-admin-setting.php:84
+#: admin/partials/hesabfa-admin-setting.php:130
+#: admin/partials/hesabfa-admin-setting.php:191
+#: admin/partials/hesabfa-admin-setting.php:250
+#: admin/partials/hesabfa-admin-setting.php:301
+msgid "Save changes"
+msgstr "ذخیره تغییرات"
+
+msgid "Save"
+msgstr "ذخیره"
+
+#: admin/partials/hesabfa-admin-setting.php:99
+msgid "Customers Settings"
+msgstr "تنظیمات مشتری"
+
+#: admin/partials/hesabfa-admin-setting.php:102
+msgid "Update Customer Address"
+msgstr "به روزرسانی آدرس مشتریان"
+
+#: admin/partials/hesabfa-admin-setting.php:103
+msgid "Choose when update Customer address in Hesabfa."
+msgstr "انتخاب کنید که در چه حالتی آدرس مشتری در حسابفا به‌روزرسانی شود"
+
+#: admin/partials/hesabfa-admin-setting.php:106
+msgid "Use first customer address"
+msgstr "اولین آدرس مشتری"
+
+#: admin/partials/hesabfa-admin-setting.php:106
+msgid "update address with Invoice address"
+msgstr "به روزرسانی با آدرس فاکتور سفارش"
+
+#: admin/partials/hesabfa-admin-setting.php:106
+msgid "update address with Delivery address"
+msgstr "به‌روزرسانی با آدرس ارسال سفارش"
+
+#: admin/partials/hesabfa-admin-setting.php:110
+msgid "Customer's Group"
+msgstr "دسته‌بندی مشتریان"
+
+#: admin/partials/hesabfa-admin-setting.php:111
+msgid "Enter a Customer's Group in Hesabfa"
+msgstr "نام دسته‌بندی مشتریان در حسابفا را وارد کنید"
+
+
+
+#: admin/partials/hesabfa-admin-setting.php:110
+msgid "Save Customer's group"
+msgstr "ذخیره دسته بندی مشتریان"
+
+
+#: admin/partials/hesabfa-admin-setting.php:110
+msgid "Automatically save Customer's group in hesabfa"
+msgstr "به صورت خودکار دسته بندی مشتریان را در حسابفا ذخیره کن"
+
+
+#: admin/partials/hesabfa-admin-setting.php:111
+msgid "Customer's detail auto save and update"
+msgstr "ذخیره خودکار مشتریان"
+
+#: admin/partials/hesabfa-admin-setting.php:111
+msgid "Check customer's phone with national code in user edit page"
+msgstr "بررسی تطابق شماره صورتحساب کاربر با کدملی"
+
+#: admin/partials/hesabfa-admin-setting.php:111
+msgid "Check customer's phone with national code in user edit page and don't allow to save in hesabfa"
+msgstr "بررسی تطابق شماره صورتحساب کاربر با کدملی توسط سامانه استعلام در صفحه ویرایش کاربر"
+
+#: admin/partials/hesabfa-admin-setting.php:111
+msgid "Save and update Customer's detail automatically in hesabfa"
+msgstr "ثبت و ذخیره خودکار اطلاعات مشتریان در حسابفا"
+
+msgid "Add additional fields to checkout page"
+msgstr "افزودن فیلد های دلخواه به صفحه پرداخت"
+
+
+msgid "Customer add field to checkout by hesabfa"
+msgstr "افزودن فیلد ها توسط افزونه حسابفا"
+
+
+msgid "Customer add field to checkout by postmeta"
+msgstr "استفاده از فیلد های موجود در جدول متا (که توسط افزونه های دیگر اضافه شده است)"
+
+
+msgid "Show"
+msgstr "نمایش"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Meta code in Postmeta"
+msgstr "کد متا در جدول پست متا"
+
+msgid "National code"
+msgstr "کد ملی"
+
+msgid "Copy customer's phone"
+msgstr "ذخیره کپی تلفن مشتری"
+
+msgid "Copy customer's phone into mobile field in hesabfa."
+msgstr "ذخیره شماره تلفن سفارش به عنوان تلفن همراه مشتری"
+
+msgid "Economic code"
+msgstr "کد اقتصادی"
+
+msgid "Registration number"
+msgstr "شماره ثبت"
+
+msgid "Website"
+msgstr "وب سایت"
+
+msgid "Required"
+msgstr "اجباری"
+
+msgid "please enter your National code"
+msgstr "لطفا کد ملی خود را وارد کتید"
+
+msgid "please enter a valid national code"
+msgstr "لطفا کد ملی معتبر وارد نمایید"
+
+msgid "please enter your Economic code"
+msgstr "لطفا کد اقتصادی خود را وارد کتید"
+
+msgid "please enter your Registration number"
+msgstr "لطفا شماره ثبت خود را وارد کتید"
+
+msgid "please enter your Website address"
+msgstr "لطفا آدرس سایت خود را وارد کنید"
+
+msgid "please enter a valid Website URL"
+msgstr "لطفا آدرس سایت معتبر وارد نمایید"
+
+#: admin/partials/hesabfa-admin-setting.php:144
+msgid "Invoice Settings"
+msgstr "تنظیمات فاکتور"
+
+#: admin/partials/hesabfa-admin-setting.php:147
+msgid "Add invoice in which status"
+msgstr "افزودن فاکتور در وضعیت:"
+
+#: admin/partials/hesabfa-admin-setting.php:380
+msgid "Save invoice in draft mode in Hesabfa"
+msgstr "ثبت فاکتور بصورت پیش نویس در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:557
+msgid "Save Freight"
+msgstr "ذخیره هزینه حمل و نقل"
+
+#: admin/partials/hesabfa-admin-setting.php:561
+msgid "Save as Freight"
+msgstr "ذخیره به عنوان هزینه"
+
+#: admin/partials/hesabfa-admin-setting.php:562
+msgid "Save as a Service"
+msgstr "ذخیره به عنوان یک خدمت"
+
+#: admin/partials/hesabfa-admin-setting.php:562
+msgid "Service Code For Freight"
+msgstr "کد خدمت حمل و نقل ذخیره شده در حسابفا"
+
+msgid "Check Invoice by Reference in Hesabfa"
+msgstr "بررسی تکراری بودن فاکتور زمان ثبت بر اساس ارجاع"
+
+msgid "Sync Last Ten Orders and Submit Them in Hesabfa if not Already"
+msgstr "همگام‌سازی ۱۰ سفارش آخر و ثبت آن‌ها در حسابفا (در صورت عدم ثبت قبلی)"
+
+msgid "Sync Products Quantity in Woocommerce from Hesabfa"
+msgstr "همگام سازی موجودی محصولات بر اساس حسابفا در بازه زمانی"
+
+#: admin/partials/hesabfa-admin-setting.php:151
+#: admin/partials/hesabfa-admin-setting.php:167
+#: admin/partials/hesabfa-admin-setting.php:217
+msgid "Pending payment"
+msgstr "در انتظار پرداخت"
+
+#: admin/partials/hesabfa-admin-setting.php:152
+#: admin/partials/hesabfa-admin-setting.php:168
+#: admin/partials/hesabfa-admin-setting.php:218
+msgid "Processing"
+msgstr "در حال انجام"
+
+#: admin/partials/hesabfa-admin-setting.php:153
+#: admin/partials/hesabfa-admin-setting.php:169
+#: admin/partials/hesabfa-admin-setting.php:219
+msgid "On hold"
+msgstr "در انتظار بررسی"
+
+#: admin/partials/hesabfa-admin-setting.php:154
+#: admin/partials/hesabfa-admin-setting.php:170
+#: admin/partials/hesabfa-admin-setting.php:220
+msgid "Completed"
+msgstr "تکمیل شده"
+
+#: admin/partials/hesabfa-admin-setting.php:155
+#: admin/partials/hesabfa-admin-setting.php:171
+#: admin/partials/hesabfa-admin-setting.php:221
+msgid "Cancelled"
+msgstr "لغو شده"
+
+#: admin/partials/hesabfa-admin-setting.php:156
+#: admin/partials/hesabfa-admin-setting.php:172
+#: admin/partials/hesabfa-admin-setting.php:222
+msgid "Refunded"
+msgstr "مسترد شده"
+
+#: admin/partials/hesabfa-admin-setting.php:157
+#: admin/partials/hesabfa-admin-setting.php:173
+#: admin/partials/hesabfa-admin-setting.php:223
+msgid "Failed"
+msgstr "ناموفق"
+
+#: admin/partials/hesabfa-admin-setting.php:158
+#: admin/partials/hesabfa-admin-setting.php:174
+#: admin/partials/hesabfa-admin-setting.php:224
+msgid "Draft"
+msgstr "پیش‌نویس"
+
+#: admin/partials/hesabfa-admin-setting.php:163
+msgid "Return sale invoice status"
+msgstr "ثبت فاکتور برگشت از فروش در وضعیت"
+
+#: admin/partials/hesabfa-admin-setting.php:210
+msgid "Payment methods Settings"
+msgstr "تنظیمات روش پرداخت"
+
+#: admin/partials/hesabfa-admin-setting.php:213
+msgid "Add payment in which status"
+msgstr "افزودن پرداخت در وضعیت:"
+
+#: admin/partials/hesabfa-admin-setting.php:265
+msgid "API Settings"
+msgstr "تنظیمات API"
+
+#: admin/partials/hesabfa-admin-setting.php:268
+msgid "Email"
+msgstr "آدرس ایمیل"
+
+#: admin/partials/hesabfa-admin-setting.php:269
+msgid "Enter a Hesabfa email account"
+msgstr "آدرس ایمیل اکانت حسابفا را وارد کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:275
+msgid "Password"
+msgstr "رمزعبور"
+
+#: admin/partials/hesabfa-admin-setting.php:276
+msgid "Enter a Hesabfa password"
+msgstr "رمزعبور حسابفا را وارد کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:282
+msgid "API Key"
+msgstr "کلید API"
+
+msgid "Login token"
+msgstr "توکن ورود"
+
+#: admin/partials/hesabfa-admin-setting.php:283
+msgid "Find API key in Setting->Financial Settings->API Menu"
+msgstr "کلید API را در حسابفا از منوی تنظیمات->تنظیمات مالی->API پیدا کنید"
+
+msgid "Find Login token in Setting->Financial Settings->API Menu"
+msgstr "توکن ورود را در حسابفا از منوی تنظیمات->تنظیمات مالی->API پیدا کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:323
+msgid ""
+"No products were exported, All products were exported or there are no product"
+msgstr ""
+"هیچ محصولی استخراج نشد، تمامی محصولات قبلا استخراج شده‌اند یا محصولی وجود ندارد."
+
+msgid ""
+"No products were imported, All products were imported or there are no product"
+msgstr ""
+"هیچ محصولی وارد نشد، تمامی محصولات قبلا وارد شده‌اند یا محصولی وجود ندارد."
+
+
+#: admin/partials/hesabfa-admin-setting.php:327
+#, php-format
+msgid "Export products completed. %s products added/updated."
+msgstr "استخراج محصولات به اتمام رسید. ‪‬%s محصول استخراج شد."
+
+msgid "Import products completed. %s products added/updated."
+msgstr "ورود محصولات به اتمام رسید. ‪‬%s محصول وارد شد."
+
+#: admin/partials/hesabfa-admin-setting.php:335
+msgid "Export products fail. Hesabfa has already contained products."
+msgstr "خروجی محصولات با خطا مواجه شد. حسابفا از قبل حاوی محصولاتی است."
+
+#: admin/partials/hesabfa-admin-setting.php:339
+msgid "Export products fail. Please check the log file."
+msgstr "خروجی محصولات با خطا مواجه شد. لطفا لاگ را بررسی کنید."
+
+msgid "Import products fail. Please check the log file."
+msgstr "ورود محصولات با خطا مواجه شد. لطفا لاگ را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:340
+msgid "Export product opening quantity completed."
+msgstr "استخراج موجودی اول دوره با موفقیت به پایان رسید."
+
+#: admin/partials/hesabfa-admin-setting.php:347
+msgid ""
+"Export product opening quantity fail. No Shareholder exists, Please define "
+"Shareholder in Hesabfa"
+msgstr ""
+"استخراج موجودی اول دوره با خطا مواجه شد. سهامدار تعریف نشده است، لطفا ابتدا "
+"سهامداران را در حسابفا تعریف کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:351
+msgid "No product available for Export product opening quantity."
+msgstr "محصولی جهت استخراج موجودی اول دوره در دسترس نمی‌باشد."
+
+#: admin/partials/hesabfa-admin-setting.php:355
+msgid "Export product opening quantity fail. Please check the log file."
+msgstr "استخراج موجودی اول دوره با خطا مواجه شد. لطفا لاگ را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:366
+msgid ""
+"No customers were exported, All customers were exported or there are no "
+"customer"
+msgstr ""
+"هیچ مشتری استخراج نشد، تمامی مشتریان قبلا استخراج شده‌اند یا مشتری وجود ندارد."
+
+#: admin/partials/hesabfa-admin-setting.php:370
+#, php-format
+msgid "Export customers completed. %s customers added."
+msgstr "استخراج مشتریان به اتمام رسید. %s مشتری استخراج شد."
+
+#: admin/partials/hesabfa-admin-setting.php:375
+msgid "Export customers fail. Please check the log file."
+msgstr "استخراج مشتریان با خطا مواجه شد. لطفا لاگ را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:381
+msgid "Export can take several minutes."
+msgstr "استخراج ممکن است چند دقیقه زمان ببرد."
+
+msgid "Export customers fail. Hesabfa has already contained customers."
+msgstr "خروجی مشتریان با خطا مواجه شد. حسابفا از قبل حاوی مشتریان است."
+
+#: admin/partials/hesabfa-admin-setting.php:392
+msgid "Export Products"
+msgstr "خروجی محصولات"
+
+msgid "Import Products"
+msgstr "ورود محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:395
+msgid "Export and add all online store products to Hesabfa"
+msgstr "افزودن تمامی محصولات فروشگاه آنلاین در حسابفا"
+
+msgid "Import and add all products from Hesabfa to online store"
+msgstr "افزودن تمامی محصولات حسابفا به فروشگاه آنلاین"
+
+#: admin/partials/hesabfa-admin-setting.php:407
+msgid "Export Products opening quantity"
+msgstr "استخراج موجودی اول دوره"
+
+#: admin/partials/hesabfa-admin-setting.php:410
+msgid ""
+"Export the products quantity and record the 'products opening quantity' in the "
+"Hesabfa"
+msgstr "استخراج موجودی محصولات و ثبت موجودی اول دوره در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:422
+msgid "Export Customers"
+msgstr "خروجی مشتریان"
+
+#: admin/partials/hesabfa-admin-setting.php:425
+msgid "Export and add all online store customers to Hesabfa."
+msgstr "افزودن تمامی مشتریان فروشگاه آنلاین در حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:437
+msgid "Sync completed, All hesabfa changes synced successfully."
+msgstr "همسان‌سازی پایان یافت. تمامی تغییرات با حسابفا همسان شد."
+
+#: admin/partials/hesabfa-admin-setting.php:445
+msgid "Sync completed, All products price/quantity synced successfully."
+msgstr "همسان سازی پایان یافت. قیمت/موجودی تمامی محصولات به روز شدند."
+
+#: admin/partials/hesabfa-admin-setting.php:449
+msgid "Sync products fail. Please check the log file."
+msgstr "همسان‌سازی محصولات با خطا مواجه شد. لطفا لاگ را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:459
+#, php-format
+msgid "Order sync completed. %s order added."
+msgstr "همسان‌سازی پایان یافت. %s فاکتور به‌روزرسانی/افزوده شد."
+
+#: admin/partials/hesabfa-admin-setting.php:467
+msgid "The date entered is not within the fiscal year."
+msgstr "تاریخ وارد شده در محدوده سال مالی نمی‌باشد."
+
+#: admin/partials/hesabfa-admin-setting.php:471
+msgid "Invoices are not synced before installing the plugin."
+msgstr ""
+"فاکتورهایی که قبل از زمان نصب این پلاگین صادر شده‌اند، امکان همسان‌سازی ندارند."
+
+#: admin/partials/hesabfa-admin-setting.php:475
+msgid "Cannot sync orders. Please enter valid Date format."
+msgstr "امکان همسان سازی سفارشات نیست. لطفا تاریخ معتبری وارد نمایید."
+
+#: admin/partials/hesabfa-admin-setting.php:482
+msgid "Sync can take several minutes."
+msgstr "همسان‌سازی ممکن است چند دقیقه زمان ببرد."
+
+#: admin/partials/hesabfa-admin-setting.php:183
+msgid "Enable or Disable Debug Mode"
+msgstr "فعال کردن دیباگ مود"
+
+#: admin/partials/hesabfa-admin-setting.php:246
+msgid "Set request amount per batch for sync products based on woocommerce in Hesabfa"
+msgstr "تعداد درخواست ها در هر پارت برای همسان سازی محصولات در حسابفا بر اساس فروشگاه آنلاین"
+
+#: admin/partials/hesabfa-admin-setting.php:263
+msgid "Set request amount per batch for sync products based on Hesabfa in Woocommerce"
+msgstr "تعداد درخواست ها در هر پارت برای همسان سازی محصولات در فروشگاه آنلاین بر اساس حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php:280
+msgid "Set request amount per batch for import products"
+msgstr "تعداد درخواست ها در هر پارت برای ورود محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:297
+msgid "Set request amount per batch for export products"
+msgstr "تعداد درخواست ها در هر پارت برای استخراج محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:308
+msgid "select"
+msgstr "انتخاب کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:317
+msgid "Plugin Default"
+msgstr "مقدار پیش فرض افزونه"
+
+#: admin/partials/hesabfa-admin-setting.php:314
+msgid "Set request amount per batch for export opening quantity of products"
+msgstr "تعداد درخواست ها در هر پارت برای استخراج موجودی اول دوره کالا ها"
+
+#: admin/partials/hesabfa-admin-setting.php:494
+msgid "Sync Changes"
+msgstr "همسان‌سازی تغییرات"
+
+#: admin/partials/hesabfa-admin-setting.php:497
+msgid "Sync all Hesabfa changes with Online Store."
+msgstr "همسان‌سازی تمامی تعییرات حسابفا با فروشگاه آن‌لاین"
+
+#: admin/partials/hesabfa-admin-setting.php:509
+msgid "Sync Products Quantity and Price"
+msgstr "همسان‌سازی قیمت و موجودی محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php:512
+msgid "Sync quantity and price of products in hesabfa with online store."
+msgstr "همسان‌سازی قیمت و موجودی محصولات حسابفا با فروشگاه آن‌لاین"
+
+#: admin/partials/hesabfa-admin-setting.php:525
+msgid "Sync Orders"
+msgstr "همسان‌سازی سفارشات"
+
+#: admin/partials/hesabfa-admin-setting.php:528
+msgid "Sync/Add orders in online store with hesabfa from above date."
+msgstr "همسان‌سازی سفارشات فروشگاه آن‌لاین با حسابفا از تاریخ فوق"
+
+#: admin/partials/hesabfa-admin-setting.php:557
+msgid "Cannot check the last change ID. Error Message: "
+msgstr "امکان بررسی آخرین تغییرات وجود ندارد. شرح خطا:"
+
+#: admin/partials/hesabfa-admin-setting.php:567
+msgid ""
+"The fiscal year has passed or not arrived. Please check the fiscal year "
+"settings in Hesabfa."
+msgstr ""
+"سال مالی گذشته است یا هنوز فرا نرسیده است، لطفا تنظیمات سال مالی در حسابفا را "
+"بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:585
+msgid "Hesabfa and WooCommerce default currency must be same."
+msgstr "واحد پول پیش‌فرض حسابفا و ووکامرس باید یکی باشد."
+
+#: admin/partials/hesabfa-admin-setting.php:590
+msgid "Cannot check the Hesabfa default currency. Error Message: "
+msgstr "امکان دریافت واحد پول پیش‌فرض حسابفا وجود ندارد. شرح خطا:"
+
+#: admin/partials/hesabfa-admin-setting.php:598
+msgid "API Setting updated. Test Successfully"
+msgstr "تنظیمات API به روزرسانی شد، اتصال موفقیت آمیز بود."
+
+#: admin/partials/hesabfa-admin-setting.php:605
+msgid "Cannot set Hesabfa webHook. Error Message:"
+msgstr "امکان تنظیم وب‌هوک در حسابفا وجود ندارد. شرح خطا:"
+
+msgid "Cannot connect to Hesabfa. Business expired."
+msgstr "امکان اتصال به حسابفا وجود ندارد، کسب و کار منقضی شده است."
+
+#: admin/partials/hesabfa-admin-setting.php:614
+msgid "Cannot connect to Hesabfa servers. Please check your Internet connection"
+msgstr "اتصال به حسابفا برقرار نیست، لطفا اتصال اینترنت را بررسی نمایید."
+
+#: admin/partials/hesabfa-admin-setting.php:630
+msgid "No need to set!"
+msgstr "عدم نیاز به تعریف!"
+
+#: admin/partials/hesabfa-admin-setting.php:630
+msgid "Choose"
+msgstr "انتخاب کنید"
+
+#: admin/partials/hesabfa-admin-setting.php:638
+msgid "Define at least one bank in Hesabfa"
+msgstr "حداقل یک حساب بانکی در حسابفا تعریف کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:646
+#: admin/partials/hesabfa-admin-setting.php:650
+msgid "Cannot get Banks detail."
+msgstr "امکان دریافت اطلاعات بانک‌ها نیست."
+
+msgid "Could not load cash accounts from Hesabfa."
+msgstr "دریافت اطلاعات صندوق‌ها از حسابفا امکان‌پذیر نیست."
+
+msgid "Saved account (%s) is unavailable"
+msgstr "حساب ذخیره‌شده (%s) در دسترس نیست"
+
+#: admin/partials/hesabfa-html-output.php:288
+msgid "Select a page&hellip;"
+msgstr "انتخاب ‫دسته‌بندی"
+
+#: admin/partials/hesabfa-html-output.php:379
+msgid "Settings were saved successfully."
+msgstr "تنظیمات به‌روزرسانی شد."
+
+#. Plugin URI of the plugin/theme
+msgid "https://www.hesabfa.com/"
+msgstr "‏https://www.hesabfa.com/"
+
+#. Description of the plugin/theme
+msgid "Connect Hesabfa Online Accounting to WooCommerce."
+msgstr "\tاتصال نرم‌افزار حسابداری ابری حسابفا به ووکامرس"
+
+#. Author of the plugin/theme
+msgid "Saeed Sattar Beglou"
+msgstr "سعید ستاربگلو"
+
+msgid "Log"
+msgstr "گزارش رویدادها"
+
+msgid "Events and bugs log"
+msgstr "گزارش رویدادها و خطاها"
+
+msgid "Clean current log"
+msgstr "حذف گزارش"
+
+msgid "Download log file"
+msgstr "دریافت فایل گزارش"
+
+msgid "The log file was cleared."
+msgstr "فایل لاگ پاک شد."
+
+msgid "Log file not found."
+msgstr "فایل لاگ پیدا نشد."
+
+msgid "Note"
+msgstr "توجه"
+
+msgid "Deleting all log files permanently removes every stored log."
+msgstr "با حذف همهٔ گزارش‌ها، تمام فایل‌های گزارش برای همیشه پاک می‌شوند."
+
+msgid "Clean current log only removes the log file that is currently selected below."
+msgstr "پاک کردن لاگ جاری فقط فایل لاگی را که در حال حاضر انتخاب شده حذف می کند."
+
+msgid "The log history list only shows log files available for the last 10 days."
+msgstr "برای تاریخ‌های قبل از ۱۰ روز اخیر، از انتخابگر تاریخ استفاده کنید."
+
+msgid "Actions"
+msgstr "عملیات"
+
+msgid "This will permanently delete every stored log file. Continue?"
+msgstr "با این کار تمامی فایل های لاگ ذخیره شده برای همیشه حذف می شوند. ادامه می دهید؟"
+
+msgid "Currently viewing log for %s."
+msgstr "در حال مشاهده لاگ مربوط به %s هستید."
+
+msgid "Draft mode"
+msgstr "فاکتور پیش نویس"
+
+msgid "Transaction fee percentage per payment method"
+msgstr "درصد کارمزد برای هر روش پرداخت"
+
+msgid "Transaction fee percentage for %s"
+msgstr "درصد کارمزد برای %s"
+
+msgid "Duplicate check"
+msgstr "فاکتور تکراری"
+
+msgid "Single contact"
+msgstr "شخص ثابت فاکتور"
+
+msgid "Display"
+msgstr "نمایش"
+
+msgid "Advanced sync behavior"
+msgstr "تنظیمات به روزرسانی محصول"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Delete Logs Between Two Dates"
+msgstr "حذف لاگ ها در بازه دو تاریخ"
+
+msgid "From"
+msgstr "از تاریخ"
+
+msgid "To"
+msgstr "تا تاریخ"
+
+msgid "This will permanently delete every log file in the selected date range. Continue?"
+msgstr "با این کار تمامی فایل های لاگ در بازه تاریخی انتخاب شده برای همیشه حذف می شوند. ادامه می دهید؟"
+
+msgid "No log history available yet."
+msgstr "هنوز تاریخچه ای از لاگ ها موجود نیست."
+
+msgid "Date & time"
+msgstr "تاریخ و ساعت"
+
+msgid "User"
+msgstr "کاربر"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "No log data found for this date."
+msgstr "برای این تاریخ رویدادی ثبت نشده است."
+
+msgid "Search in log messages…"
+msgstr "جستجو در متن رویدادها…"
+
+msgid "Errors only"
+msgstr "فقط خطاها"
+
+msgid "No matching log entries."
+msgstr "هیچ موردی مطابق فیلتر پیدا نشد."
+
+msgid "1 log entry"
+msgstr "1 مورد لاگ"
+
+#, php-format
+msgid "%d log entries"
+msgstr "%d مورد لاگ"
+
+msgid "The log file size is large, clean log file."
+msgstr "حجم فایل لاگ زیاد است، فایل لاگ را پاک کنید."
+
+msgid "Update Products in Hesabfa based on store"
+msgstr "به روزرسانی محصولات در حسابفا بر اساس فروشگاه"
+
+msgid "Update products in hesabfa based on products definition in store."
+msgstr "به روزرسانی محصولات در حسابفا بر اساس مشخصات آنها در فروشگاه. محصولات جدید به حسابفا اضافه می شوند و محصولات قبلی ویرایش می شوند."
+
+msgid "Update completed successfully."
+msgstr "به روزرسانی با موفقیت انجام شد."
+
+msgid "Update failed. Please check the log file."
+msgstr "به روزرسانی ناموفق بود. لطفاً لاگ را بررسی کنید."
+
+msgid "Number of products in store:"
+msgstr "کل فروشگاه با احتساب تنوع‌ها"
+
+msgid "Number of simple products in store:"
+msgstr "محصولات ساده"
+
+msgid "Number of products variations in store:"
+msgstr "محصولات متغیر"
+
+msgid "Number of products in hesabfa:"
+msgstr "محصولات حسابفا"
+
+msgid "Number of linked products:"
+msgstr "محصولات متصل"
+
+msgid "Save and next page"
+msgstr "ذخیره و صفحه بعد"
+
+msgid "Invoice in Hesabfa"
+msgstr "فاکتور حسابفا"
+
+msgid "Submit Invoice"
+msgstr "ثبت فاکتور"
+
+msgid "Remove Invoice Link"
+msgstr "حذف ارتباط فاکتور"
+
+msgid "Submit Invoice in Hesabfa"
+msgstr "ثبت فاکتور در حسابفا"
+
+msgid "Submit Product in Hesabfa"
+msgstr "ثبت محصول در حسابفا"
+
+msgid "Do not submit product in Hesabfa automatically by saving product in woocommerce"
+msgstr "با ذخیره محصول در ووکامرس، محصول را بصورت اتوماتیک در حسابفا ثبت نکن"
+
+msgid "Remove The Titles for Attributes When Saving Product To Hesabfa"
+msgstr "عنوان متغیر های یک محصول را با ذخیره/بروزرسانی در نام محصول حذف کن"
+
+msgid "Submit Price in Hesabfa"
+msgstr "ثبت قیمت در حسابفا"
+
+msgid "Do not update product price in Hesabfa by editing product in woocommerce"
+msgstr "با ویرایش محصول در ووکامرس، قیمت محصول را در حسابفا بروز نکن"
+
+msgid "Barcode in Hesabfa"
+msgstr "بارکد در حسابفا"
+
+msgid "National Code in Hesabfa"
+msgstr "کد ملی در حسابفا"
+
+msgid "Do not update product barcode in Hesabfa by saving product in woocommerce"
+msgstr "با ذخیره محصول در ووکامرس، بارکد محصول را در حسابفا بروز نکن"
+
+msgid "Do not update product category in Hesabfa by saving product in woocommerce"
+msgstr "با ذخیره محصول در ووکامرس، دسته بندی محصول را در حسابفا بروز نکن"
+
+msgid "Do not update product code in Hesabfa by saving product in woocommerce"
+msgstr "با ذخیره محصول در ووکامرس، کد محصول را در حسابفا بروز نکن"
+
+msgid "Shipping method"
+msgstr "روش حمل و نقل"
+
+msgid "Invoice's Salesman"
+msgstr "فروشنده فاکتور"
+
+msgid "Invoice Salesman Percentage"
+msgstr "درصد پورسانت فروشنده فاکتور"
+
+msgid "Invoice's Project"
+msgstr "پروژه فاکتور"
+
+msgid "Submit Cash in Transit"
+msgstr "ثبت در وجوه در راه"
+
+msgid "Submit Invoice Receipt Cash in Transit"
+msgstr "ثبت رسید دریافت فاکتور در وجوه در راه"
+
+msgid "Default Invoice Transaction Fee Percentage"
+msgstr "درصد کارمزد تراکنش به صورت پیش فرض"
+
+msgid "Plugin Tutorial Video"
+msgstr "ویدیوی خودآموز افزونه"
+
+msgid "Titles"
+msgstr "عناوین"
+
+msgid "Accounting quantity (Total inventory)"
+msgstr "موجودی حسابداری (موجودی کل)"
+
+msgid "Cannot get warehouses."
+msgstr "امکان دریافت اطلاعات انبارها نیست."
+
+msgid "Update product's quantity based on"
+msgstr "بروزرسانی موجودی کالا بر اساس"
+
+msgid "Sync product's price with price list"
+msgstr "همگام‌سازی قیمت کالا با لیست قیمت"
+
+msgid ""
+"Choose which Hesabfa price list stays in sync with the WooCommerce product "
+"price. Only that price list is updated when the product price changes in "
+"WooCommerce, and only that price list is used to update the WooCommerce "
+"price when it changes in Hesabfa."
+msgstr ""
+"مشخص کنید کدام لیست قیمت حسابفا با قیمت کالا در ووکامرس همگام باشد. با تغییر "
+"قیمت کالا در ووکامرس، فقط همان لیست قیمت در حسابفا بروزرسانی می‌شود و برای "
+"بروزرسانی قیمت در ووکامرس نیز فقط همان لیست قیمت از حسابفا خوانده می‌شود."
+
+msgid "Default sell price"
+msgstr "قیمت فروش پیش‌فرض"
+
+msgid "Do not update purchase and sales titles in hesabfa"
+msgstr "توضیحات (عنوان های) خرید و فروش را در حسابفا بروز نکن"
+
+msgid "Warehouse system is not active in Hesabfa."
+msgstr "سیستم انبارداری در حسابفا فعال نیست."
+
+msgid "API Address"
+msgstr "آدرس API"
+
+msgid "Contact Code in Hesabfa"
+msgstr "کد شخص در حسابفا"
+
+msgid ""
+"The contact code of this user in Hesabfa, if you want to map this user "
+"to a contact in Hesabfa, enter the Contact code."
+msgstr ""
+"این فیلد کد شخص در حسابفا است، اگر می‌خواهید این کاربر را به شخصی "
+"در حسابفا ارتباط دهید، کد شخص را وارد نمایید."
+
+#: admin/class-hesabfa-admin.php
+msgid "Remove person link"
+msgstr "حذف لینک شخص"
+
+msgid ""
+"To check the phone with national code, "
+"you need to enter both billing phone correctly."
+msgstr ""
+"این فیلد کد ملی شخص در حسابفا است، اگر می‌خواهید شماره تماس با کد ملی چک شود "
+"باید شماره تماس صورتحساب را به درستی وارد نمایید."
+
+msgid "Error: Select maximum 10 orders. Due to some limitations in Hesabfa API, sending too many requests in one minute is not possible."
+msgstr "خطا: حداکثر ۱۰ سفارش را انتخاب کنید. بدلیل محدودیت رابط برنامه نویسی حسابفا، ارسال درخواست های زیاد در یک دقیقه امکان پذیر نیست."
+
+msgid "Selected orders invoices have been saved. Number of saved invoices: "
+msgstr "فاکتور سفارش های انتخاب شده ثبت شد. تعداد فاکتور های ثبت شده: "
+
+msgid "Update sale price"
+msgstr "بروزرسانی قیمت فروش ویژه"
+
+msgid "The Sale price does not change"
+msgstr "قیمت فروش ویژه تغییر نکند"
+
+msgid "The Sale price gets removed"
+msgstr "قیمت فروش ویژه حذف گردد"
+
+msgid "The sale price get changes in proportion to the regular price"
+msgstr "قیمت فروش ویژه به تناسب قیمت اصلی تغییر یابد"
+
+msgid "Submit invoice base on Dokan orders"
+msgstr "ثبت فاکتور بر اساس سفارشات افزونه دکان"
+
+msgid "Submit parent order"
+msgstr "ثبت سفارش مادر"
+
+msgid "Submit children orders"
+msgstr "ثبت زیر سفارش ها"
+
+msgid "Inactive"
+msgstr "غیر فعال"
+
+#~ msgid "Sync completed, All products added/updated."
+#~ msgstr "همسان‌سازی پایان یافت. تمامی محصولات به‌روزرسانی/افزوده شدند."
+
+#~ msgid "Sync completed, No product added/updated."
+#~ msgstr "همسان‌سازی پایان یافت. هیچ محصولی به‌روزرسانی/افزوده شدند."
+
+#~ msgid "Sync completed; All hesabfa changes synced successfully."
+#~ msgstr "همسان‌سازی پایان یافت. تمامی تغییرات با حسابفا همسان شد."
+
+#~ msgid "Sync completed; All products added/updated."
+#~ msgstr "همسان‌سازی پایان یافت. تمامی محصولات به‌روزرسانی/افزوده شدند."
+
+#~ msgid "Sync completed; No product added/updated."
+#~ msgstr "همسان‌سازی پایان یافت. هیچ محصولی به‌روزرسانی/افزوده شدند."
+
+#~ msgid "Export product completed. %s product added/updated."
+#~ msgstr "استخراج پایان یافت. %s محصول به‌روزرسانی/افزوده شد."
+
+#~ msgid "Export customers completed. %s product added/updated."
+#~ msgstr "استخراج مشتریان پایان یافت. %s مشتری به‌روزرسانی/افزوده شد."
+msgid "Warnings"
+msgstr "هشدارها"
+
+msgid "Hesabfa uses product/customer codes and invoice numbers to identify records, so do not change a product or customer code in Hesabfa after it has been registered, and do not change an invoice number in Hesabfa after it has been registered."
+msgstr "افزونه حسابفا از کد کالاها و مشتریان و از شماره فاکتور جهت شناسایی آنها استفاده می کند، بنابراین پس از ثبت کالاها و مشتریان در حسابفا کد آنها را در حسابفا تغییر ندهید، و همچنین پس از ثبت فاکتور، شماره فاکتور را در حسابفا نباید تغییر دهید."
+
+msgid "Make sure to watch the plugin tutorial video below before you start using the plugin."
+msgstr "حتما قبل از شروع کار با افزونه، ویدیو خودآموز افزونه را مشاهده نمایید."
+
+msgid "If you get a connection error after saving the API tab for the .com or .ir domain, first check your Hesabfa business plan. If the plan is fine, the API is likely being blocked on the server/host side and needs to be unblocked."
+msgstr "در صورت خطای عدم اتصال بعد از ذخیره اطلاعات در تب api برای دامنه .com و .ir، لازم است که ابتدا طرح کسب و کار خود را چک کنید. در صورت درست بودن، api در سمت سرور و یا هاست در حال بلاک شدن است که نیاز است رفع بلاک کنید."
+
+msgid "Important notes"
+msgstr "نکات مهم"
+
+msgid "To connect to the Hesabfa API and activate this plugin, enter your API key and login token for your business here."
+msgstr "برای اتصال به API حسابفا و فعال شدن این افزونه باید در اینجا کلید API و توکن ورود به کسب و کار خود را وارد کنید."
+
+msgid "If you use a login token to connect to the Hesabfa API, you do not need to enter an email and password."
+msgstr "اگر برای اتصال به API حسابفا از توکن ورود استفاده کنید نیازی به وارد کردن ایمیل و رمز عبور نیست."
+
+msgid "To find your login token and API key, go to Settings > API Settings in Hesabfa."
+msgstr "برای پیدا کردن توکن ورود و کلید API، در حسابفا به قسمت تنظیمات، تنظیمات API مراجعه کنید."
+
+msgid "To connect a different business to the plugin, you must first uninstall and reinstall the plugin so the previous business connection table is removed."
+msgstr "اگر می خواهید کسب و کار دیگری را به افزونه متصل کنید، ابتدا باید یک بار افزونه را حذف و مجدد نصب کنید تا جدول ارتباطات کسب و کار قبلی با افزونه حذف گردد."
+
+msgid "Business information"
+msgstr "اطلاعات کسب‌وکار"
+
+msgid "Business name:"
+msgstr "نام کسب‌وکار"
+
+msgid "Plan:"
+msgstr "طرح"
+
+msgid "Document credit:"
+msgstr "اعتبار سند"
+
+msgid "Expiry date:"
+msgstr "تاریخ انقضا"
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "Choose at which order status the order invoice should be registered in Hesabfa, and when a sales-return invoice should be registered for an order."
+msgstr "در اینجا تعیین کنید که فاکتور سفارش در چه مرحله ای در حسابفا ثبت شود. و چه زمان برای یک سفارش فاکتور برگشت از فروش ثبت شود."
+
+msgid "If you choose to save shipping cost as a service, you must first define a service in Hesabfa and enter its code in the shipping service code field."
+msgstr "در صورت انتخاب ذخیره هزینه حمل و نقل به عنوان یک خدمت، ابتدا باید یک خدمت در حسابفا تعریف کنید و کد مربوط به آن را در فیلد کد خدمت حمل و نقل وارد و ذخیره نمایید."
+
+msgid "The \"save cost as a service\" field is for the tax authority (Modian) system."
+msgstr "فیلد \"ذخیره هزینه به عنوان خدمت\" برای سامانه مودیان مالیاتی می باشد."
+
+msgid "Make sure this field is entered correctly so invoice registration does not fail."
+msgstr "توجه کنید که مقدار این فیلد به درستی وارد شده باشد تا در ثبت فاکتور مشکلی ایجاد نشود."
+
+msgid "If \"check invoice duplication on save by reference\" is enabled and an invoice with a duplicate reference exists in Hesabfa, the invoice will be updated instead."
+msgstr "در صورت انتخاب گزینه \"بررسی تکراری بودن فاکتور زمان ثبت بر اساس ارجاع\" اگر فاکتور با ارجاع تکراری در حسابفا باشد، فاکتور آپدیت می شود."
+
+msgid "The shipping service code is not defined."
+msgstr "کد خدمت حمل و نقل تعریف نشده است"
+
+msgid "The fixed contact code for invoices is not defined."
+msgstr "کد شخص ثابت برای فاکتور ها تعریف نشده است"
+
+msgid "The fixed contact code for freight is not defined."
+msgstr "کد شخص حمل کننده تعریف نشده است"
+
+msgid "Choose at which status the invoice payment receipt should be registered, and for each payment method, in which bank or cash account the receipt should be registered."
+msgstr "در اینجا تعیین کنید که رسید دریافت وجه فاکتور در چه وضعیتی ثبت شود و در هر روش پرداخت، رسید در چه بانکی و یا صندوقی ثبت شود."
+
+msgid "The default bank is for cases where a WooCommerce payment method is not shown here for any reason. In that case, selecting a bank and its code will register all receipts under that bank."
+msgstr "بانک پیش فرض، جهت کاربرانی می باشد که به هر دلیلی روش های پرداخت وکامرس در اینجا نمایش داده نمی شود. در این صورت با انتخاب بانک و ثبت کد آن، تمامی دریافت ها در آن بانک ثبت خواهد شد."
+
+msgid "A transaction fee percentage can be defined for each payment method (between 1 and 100)."
+msgstr "درصد کارمزد تراکنش برای هر روش پرداخت می تواند تعریف شود (بین 1 تا 100)."
+
+msgid "The default transaction fee percentage applies when a payment method's percentage is not defined or is zero."
+msgstr "درصد کارمزد تراکنش پیش فرض زمانی اعمال می شود که درصد یک روش پرداخت یا تعریف نشده باشد و یا صفر باشد."
+
+msgid "The default bank code is not defined."
+msgstr "کد بانک پیش فرض تعریف نشده است"
+
+msgid "Cash in transit was not found in Hesabfa."
+msgstr "وجوه در راه در حسابفا یافت نشد"
+
+msgid "No products were exported, all products were exported or there are no products."
+msgstr "همه محصولات از قبل خارج شده اند یا محصولی برای خروج وجود ندارد."
+
+msgid "Export products failed. Hesabfa already contains products."
+msgstr "خروج محصولات ناموفق بود. حسابفا از قبل شامل محصولاتی است."
+
+msgid "Export products failed."
+msgstr "خروج محصولات ناموفق بود."
+
+msgid "Export products failed. Please check the log file."
+msgstr "خروج محصولات ناموفق بود. لطفا فایل لاگ را بررسی کنید."
+
+msgid "No products were imported, all products were imported or there are no products."
+msgstr "همه محصولات از قبل وارد شده اند یا محصولی برای ورود وجود ندارد."
+
+msgid "Import products failed. Please check the log file."
+msgstr "ورود محصولات ناموفق بود. لطفا فایل لاگ را بررسی کنید."
+
+msgid "Export product opening quantity failed. No shareholder exists, please define a shareholder in Hesabfa."
+msgstr "خروج موجودی اول دوره ناموفق بود. سهامداری وجود ندارد، لطفا یک سهامدار در حسابفا تعریف کنید."
+
+msgid "No product available for exporting the opening quantity."
+msgstr "محصولی برای خروج موجودی اول دوره وجود ندارد."
+
+msgid "Export product opening quantity failed. Please check the log file."
+msgstr "خروج موجودی اول دوره ناموفق بود. لطفا فایل لاگ را بررسی کنید."
+
+msgid "No customers were exported, all customers were exported or there are no customers."
+msgstr "همه مشتریان از قبل خارج شده اند یا مشتری برای خروج وجود ندارد."
+
+msgid "Export customers failed. Hesabfa already contains customers."
+msgstr "خروج مشتریان ناموفق بود. حسابفا از قبل شامل مشتریانی است."
+
+msgid "Export customers failed. Please check the log file."
+msgstr "خروج مشتریان ناموفق بود. لطفا فایل لاگ را بررسی کنید."
+
+msgid "Unlinked products from the store are imported into Hesabfa."
+msgstr "با انجام این عملیات محصولات لینک نشده از فروشگاه وارد حسابفا می شوند."
+
+msgid "If a product already exists both in the store and in Hesabfa but isn't linked, use the manual product sync option instead."
+msgstr "اگر محصولات از قبل هم در فروشگاه تعریف شده اند و هم در حسابفا و به هم لینک نشده اند باید از گزینه همسان سازی دستی محصولات استفاده کنید."
+
+msgid "This operation does not import product quantity into Hesabfa; use the export opening quantity option for that."
+msgstr "با انجام این عملیات موجودی محصولات وارد حسابفا نمی شود و برای وارد کردن موجودی محصولات فروشگاه در حسابفا، باید از گزینه استخراج موجودی اول دوره استفاده کنید."
+
+msgid "Export Products Opening Quantity"
+msgstr "خروج موجودی اول دوره محصولات"
+
+msgid "The current quantity of products in the store is recorded as the products' opening quantity in Hesabfa."
+msgstr "با انجام این عملیات موجودی کنونی محصولات در فروشگاه بعنوان موجودی اول دوره محصولات در حسابفا ثبت می شوند."
+
+msgid "Products with a zero price will not be added to the opening balance by this operation."
+msgstr "محصولاتی که قیمت آنها صفر باشد، در این عملیات در تراز افتتاحیه اضافه نخواهند شد."
+
+msgid "In general, use this option only once, after products have been exported to Hesabfa or after all products have been manually synced."
+msgstr "بطور کلی فقط یک بار باید از این گزینه استفاده کنید، که این کار باید پس از خروج محصولات به حسابفا و یا پس از همسان سازی دستی تمام محصولات انجام شود."
+
+msgid "Unlinked customers from the store are imported into Hesabfa."
+msgstr "با انجام این عملیات مشتریان لینک نشده از فروشگاه وارد حسابفا می شوند."
+
+msgid "If a customer has been imported into Hesabfa more than once, you can use the merge transactions option in Hesabfa."
+msgstr "اگر یک مشتری بیش از یک بار وارد حسابفا شده است می توانید از گزینه ادغام تراکنش ها در حسابفا استفاده کنید."
+
+msgid "Unlinked products from Hesabfa are imported into the store."
+msgstr "با انجام این عملیات محصولات لینک نشده از حسابفا وارد فروشگاه می شوند."
+
+msgid "Products are imported with private status; you can change their status to published whenever you like."
+msgstr "محصولات در وضعیت خصوصی وارد فروشگاه می شوند و سپس هر زمان مایل بودید می توانید وضعیت را به منتشر شده تغییر دهید."
+
+msgid "All products are imported as simple products (not variable products)."
+msgstr "تمامی محصولات بعنوان محصول ساده (و نه متغیر) وارد فروشگاه می شوند."
+
+msgid "Sync completed, all Hesabfa changes synced successfully."
+msgstr "همسان سازی با موفقیت انجام شد، تمامی تغییرات حسابفا با موفقیت همسان سازی شدند."
+
+msgid "Sync products failed. Please check the log file."
+msgstr "همسان سازی محصولات ناموفق بود. لطفا فایل لاگ را بررسی کنید."
+
+msgid "Cannot sync orders. Please enter a valid date format."
+msgstr "همسان سازی سفارشات امکان پذیر نیست. لطفا تاریخ معتبر وارد کنید."
+
+msgid "Sync overview"
+msgstr "وضعیت همسان‌سازی"
+
+msgid "Products, customers and orders not yet registered in Hesabfa will be registered."
+msgstr "با انجام این عملیات کالاها، مشتریان و سفارشاتی که تا کنون در حسابفا ثبت نشده اند در حسابفا ثبت می شوند."
+
+msgid "Note that this sync normally happens automatically once the plugin is activated and the API settings are complete; this option is only for cases where, for technical reasons such as a connection issue with Hesabfa or a bug, the sync did not happen."
+msgstr "توجه کنید که بصورت نرمال با فعالسازی افزونه و تکمیل تنظیمات API این همسان سازی بصورت خودکار انجام می شود و این گزینه صرفاْ برای مواقعی است که به دلایل فنی مثل قطع اتصال فروشگاه با حسابفا و یا خطا و باگ این همسان سازی صورت نگرفته است."
+
+msgid "The quantity and price of products in the store are set based on their quantity and price in Hesabfa."
+msgstr "با انجام این عملیات موجودی و قیمت محصولات در فروشگاه، بر اساس قیمت و موجودی آنها در حسابفا تنظیم می شود."
+
+msgid "This operation follows the settings made in the Catalog tab."
+msgstr "این عملیات بر اساس تنظیمات صورت گرفته در تب محصولات انجام می شود."
+
+msgid "to"
+msgstr "تا"
+
+msgid "Store orders not yet registered in Hesabfa from the selected date onward will be checked and registered in Hesabfa."
+msgstr "با انجام این عملیات سفارشات فروشگاه که در حسابفا ثبت نشده اند از تاریخ انتخاب شده بررسی و در حسابفا ثبت می شوند."
+
+msgid "Product attributes such as name and price in Hesabfa are updated based on the store."
+msgstr "با انجام این عملیات ویژگی محصولات مثل نام و قیمت در حسابفا، بر اساس فروشگاه بروزرسانی می شود."
+
+msgid "This operation does not change or update product quantity in Hesabfa."
+msgstr "در این عملیات موجودی کالا در حسابفا تغییری نمی کند و بروز رسانی نمی شود."
+
+msgid "Hesabfa plugin tools"
+msgstr "ابزارهای افزونه حسابفا"
+
+msgid "Install plugin data"
+msgstr "نصب داده‌های افزونه"
+
+msgid "Delete plugin data"
+msgstr "حذف داده‌های افزونه"
+
+msgid "Deleting plugin data permanently removes all connections between store and Hesabfa records, plus plugin settings. Installing plugin data (re)creates the plugin's database table and default settings."
+msgstr "با انجام این عملیات کلیه اطلاعات افزونه شامل روابط بین کالاها، مشتریان و فاکتور ها و همینطور تنظیمات افزونه حذف می گردد. نصب دیتای افزونه جدول افزونه در دیتابیس وردپرس را ایجاد و تنظیمات پیش فرض افزونه را تنظیم می کند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Deleting plugin data permanently removes all connections between store and Hesabfa records, plus plugin settings. Installing plugin data restores the plugin's default settings and, if the old Hesabfa plugin's link table is found on this site, migrates its order/customer/product links into this plugin."
+msgstr "با انجام این عملیات کلیه اطلاعات افزونه شامل روابط بین کالاها، مشتریان و فاکتور ها و همینطور تنظیمات افزونه حذف می گردد. نصب دیتای افزونه، تنظیمات پیش‌فرض افزونه را بازیابی می‌کند و در صورتی که جدول ارتباطی نسخه قدیم افزونه حسابفا در این سایت وجود داشته باشد، اطلاعات ارتباطی سفارش‌ها، مشتریان و محصولات آن را به این افزونه منتقل می‌کند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Remove Hesabfa links"
+msgstr "حذف ارتباط با حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Remove the saved link between store records (orders, customers or products) and their matching Hesabfa records, without deleting the records themselves or anything in Hesabfa."
+msgstr "ارتباط ذخیره شده بین رکوردهای فروشگاه (سفارشات، مشتریان یا محصولات) و رکورد متناظر آن‌ها در حسابفا حذف می‌شود، بدون اینکه خود رکوردها یا چیزی در حسابفا حذف شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Object type"
+msgstr "نوع رکورد"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Orders"
+msgstr "سفارشات"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Products"
+msgstr "محصولات"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Range"
+msgstr "بازه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Remove all links"
+msgstr "حذف تمامی ارتباط‌ها"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Remove links between two WooCommerce IDs"
+msgstr "حذف ارتباط‌ها بین دو شناسه ووکامرس"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "From ID"
+msgstr "از شناسه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "To ID"
+msgstr "تا شناسه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Remove links"
+msgstr "حذف ارتباط‌ها"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "This only removes the saved Hesabfa code from the selected WooCommerce records; it does not delete anything in Hesabfa or in the store."
+msgstr "با این عملیات فقط کد ذخیره شده حسابفا از رکوردهای انتخاب شده ووکامرس حذف می‌شود و چیزی در حسابفا یا فروشگاه حذف نخواهد شد."
+
+
+msgid "Cannot check the last change ID."
+msgstr "شناسه آخرین تغییر از حسابفا دریافت نشد. شروع همگام‌سازی دوره‌ای به دریافت این شناسه وابسته است."
+
+msgid "Cannot check the Hesabfa default currency."
+msgstr "امکان دریافت واحد پول پیش‌فرض حسابفا وجود ندارد. شرح خطا:"
+
+msgid "Cannot set Hesabfa webHook."
+msgstr "امکان تنظیم وب‌هوک در حسابفا وجود ندارد. شرح خطا:"
+
+
+#: admin/class-hesabfa-admin.php:1676 admin/class-hesabfa-admin.php:1724
+msgid "Description"
+msgstr "توضیحات"
+
+#: admin/class-hesabfa-admin.php:1691
+msgid "Please fill in the description field before adding this product to your cart."
+msgstr "لطفا پیش از افزودن این محصول به سبد خرید، فیلد توضیحات را تکمیل کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:233
+msgid "Product note"
+msgstr "توضیحات کالا"
+
+#: admin/partials/hesabfa-admin-setting.php:234
+msgid "Show a note field on the product page for the customer to fill in (e.g. \"cut in one piece\"). Sent as that product's line note (notes) in the warehouse receipt saved to Hesabfa - not the invoice."
+msgstr "نمایش یک فیلد توضیحات در صفحه محصول برای تکمیل توسط مشتری (مثلاً «یک‌تکه ارسال شود»). این متن به عنوان یادداشت همان قلم کالا (notes) در رسید انبار ارسالی به حسابفا ثبت می‌شود، نه در فاکتور."
+
+#: admin/partials/hesabfa-admin-setting.php:243
+msgid "Require the customer to fill in the note before adding the product to cart"
+msgstr "الزامی بودن تکمیل فیلد توضیحات پیش از افزودن محصول به سبد خرید"
+
+#: admin/class-hesabfa-admin.php:653
+msgid "The request never came back (%1$s) after %2$dms. This points to something on this server/host actively blocking or dropping the request before the round trip could finish - worth taking straight to hosting support."
+msgstr "درخواست (%1$s) پس از %2$dms بازنگشت. این موضوع نشان می‌دهد چیزی در این سرور/هاست به‌طور فعال این درخواست را مسدود یا قطع می‌کند، پیش از تکمیل رفت‌وبرگشت - بهتر است این مورد را مستقیماً با پشتیبانی هاست مطرح کنید."
+
+#: admin/class-hesabfa-admin.php:680
+msgid "Unexpected webhook response (HTTP %1$d, %2$dms). Body: %3$s"
+msgstr "پاسخ غیرمنتظرهٔ وب‌هوک با کد %1$d پس از %2$d میلی‌ثانیه دریافت شد. متن پاسخ %3$s"
+
+#: admin/partials/hesabfa-admin-setting.php:1614
+msgid "Test webhook delivery"
+msgstr "تست ارسال وب‌هوک"
+
+#: admin/partials/hesabfa-admin-setting.php:1617
+msgid "Tests the callback address from this server. To confirm delivery from Hesabfa, change a linked item in Hesabfa and check the last delivery time."
+msgstr "دسترسی سرور سایت به نشانی وب‌هوک را بررسی می‌کند. برای تأیید دریافت از حسابفا، یک کالای متصل را در حسابفا تغییر دهید و زمان آخرین دریافت را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php:1629
+msgid "Testing…"
+msgstr "در حال تست…"
+
+#: admin/partials/hesabfa-admin-setting.php:1646
+msgid "The test request itself failed to run. Check the browser console."
+msgstr "اجرای خود درخواست تست با خطا مواجه شد. کنسول مرورگر را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Webhook fallback sync"
+msgstr "همسان‌سازی جایگزین وب‌هوک"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Check Hesabfa for missed changes every 20 minutes, even when webhooks are arriving."
+msgstr "هر ۲۰ دقیقه تغییرات جاافتاده را از حسابفا دریافت می‌کند، حتی وقتی وب‌هوک‌ها در حال دریافت هستند."
+
+#: admin/class-hesabfa-admin.php
+msgid "Every 20 Minutes (Hesabfa)"
+msgstr "هر ۲۰ دقیقه (حسابفا)"
+
+#, php-format
+msgid "%s ago"
+msgstr "%s پیش"
+
+msgid "Cannot get Projects detail."
+msgstr "امکان دریافت اطلاعات پروژه‌ها وجود ندارد."
+
+msgid "Cannot get Salesmen detail."
+msgstr "امکان دریافت اطلاعات فروشندگان وجود ندارد."
+
+msgid "Cannot get projects detail."
+msgstr "امکان دریافت اطلاعات پروژه‌ها وجود ندارد."
+
+msgid "Cannot get salesmen detail."
+msgstr "امکان دریافت اطلاعات فروشندگان وجود ندارد."
+
+msgid "Clear performance history"
+msgstr "پاک کردن تاریخچه عملکرد"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Dismiss"
+msgstr "بستن"
+
+msgid "Enter percentage"
+msgstr "درصد را وارد کنید"
+
+msgid "Execution Time"
+msgstr "زمان اجرا"
+
+msgid "Go"
+msgstr "برو"
+
+msgid "Go to page"
+msgstr "رفتن به صفحه"
+
+msgid "Last real-time webhook received"
+msgstr "آخرین پردازش موفق وب‌هوک حسابفا"
+
+msgid "Memory"
+msgstr "حافظه"
+
+msgid "Memory Usage"
+msgstr "مصرف حافظه"
+
+msgid "Never"
+msgstr "هرگز"
+
+msgid "Next page"
+msgstr "صفحه بعد"
+
+msgid "No sync/export operations have been recorded yet. This list fills in as products, customers and orders are sent to Hesabfa."
+msgstr "هنوز هیچ عملیات همسان‌سازی یا خروجی ثبت نشده است. با ارسال محصولات، مشتریان و سفارش‌ها به حسابفا، این فهرست تکمیل می‌شود."
+
+msgid "Operation"
+msgstr "عملیات"
+
+msgid "Peak Memory"
+msgstr "حداکثر حافظه"
+
+msgid "Performance"
+msgstr "عملکرد"
+
+msgid "Previous page"
+msgstr "صفحه قبل"
+
+msgid "Recent Operations"
+msgstr "عملیات اخیر"
+
+#, php-format
+msgid "Return of invoice %s"
+msgstr "برگشت فاکتور %s"
+
+msgid "Security check failed"
+msgstr "بررسی امنیتی ناموفق بود"
+
+msgid "SnappPay payment"
+msgstr "پرداخت اسنپ‌پی"
+
+msgid "Sync completed, all products price/quantity synced successfully."
+msgstr "همسان‌سازی انجام شد؛ قیمت و موجودی همه محصولات با موفقیت همسان شد."
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "Transaction fee percentage for SnappPay payment"
+msgstr "درصد کارمزد تراکنش برای پرداخت اسنپ‌پی"
+
+msgid "Transaction fee percentage for WooCommerce Point of Sale plugin"
+msgstr "درصد کارمزد تراکنش برای افزونه صندوق فروش ووکامرس"
+
+msgid "When"
+msgstr "زمان ثبت"
+
+msgid "WooCommerce Point of Sale plugin"
+msgstr "افزونه صندوق فروش ووکامرس"
+
+msgid "You are not allowed to do this."
+msgstr "شما اجازه انجام این کار را ندارید."
+
+msgid "no"
+msgstr "خیر"
+
+msgid "please enter a valid mobile"
+msgstr "لطفا یک شماره موبایل معتبر وارد کنید"
+
+msgid "rows per page"
+msgstr "ردیف در هر صفحه"
+
+msgid "yes"
+msgstr "بله"
+
+#, php-format
+msgid "The site reached its own webhook in %dms. External delivery from Hesabfa is still unverified."
+msgstr "سایت در %d میلی‌ثانیه به وب‌هوک خودش دسترسی پیدا کرد. دریافت از سرور حسابفا هنوز تأیید نشده است."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Inactive Hesabfa items"
+msgstr "کالاهای غیرفعال حسابفا"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Do not import items that are inactive in Hesabfa when importing products into the store"
+msgstr "هنگام ورود محصولات به فروشگاه، کالاهایی که در حسابفا غیرفعال هستند وارد نشوند"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Items that are inactive in Hesabfa are skipped unless this is turned off in the Catalog tab."
+msgstr "کالاهایی که در حسابفا غیرفعال هستند وارد نمی‌شوند، مگر اینکه این گزینه در تب محصولات غیرفعال شده باشد."
+
+msgid "Saved. To change it, enter the new one."
+msgstr "ذخیره شده است. برای تغییر، مقدار جدید را وارد کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "When a product's price is changed in Hesabfa, the new price is also applied to the matching product in your store."
+msgstr "وقتی قیمت یک کالا در حسابفا تغییر کند، قیمت جدید روی محصول متناظر در فروشگاه هم اعمال می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "When a product's stock is changed in Hesabfa, the stock of the matching product in your store is updated too."
+msgstr "وقتی موجودی یک کالا در حسابفا تغییر کند، موجودی محصول متناظر در فروشگاه هم به‌روز می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Uses WordPress cron to recover missed price and stock changes. Keeping it on is recommended."
+msgstr "از زمان‌بندی وردپرس برای دریافت تغییرات جاافتادهٔ قیمت و موجودی استفاده می‌کند. توصیه می‌شود این گزینه فعال بماند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "When importing products from Hesabfa into the store, items that are inactive in Hesabfa are skipped so they do not appear in your shop."
+msgstr "هنگام ورود محصولات از حسابفا به فروشگاه، کالاهایی که در حسابفا غیرفعال هستند وارد نمی‌شوند تا در فروشگاه نمایش داده نشوند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Choose a warehouse to use only that warehouse's stock as the product stock in the store. Choose \"Accounting quantity\" to use the total stock of all warehouses."
+msgstr "اگر انباری را انتخاب کنید، فقط موجودی همان انبار به‌عنوان موجودی محصول در فروشگاه استفاده می‌شود. با انتخاب «موجودی حسابداری»، مجموع موجودی همه انبارها در نظر گرفته می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "An item in Hesabfa can have several price lists. Only the price list you choose here is kept in sync with the WooCommerce price, in both directions."
+msgstr "هر کالا در حسابفا می‌تواند چند لیست قیمت داشته باشد. فقط لیست قیمتی که اینجا انتخاب می‌کنید، در هر دو جهت با قیمت ووکامرس همگام می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "For variable products, the name sent to Hesabfa contains only the attribute values (e.g. \"Shirt - Red, XL\") instead of \"Shirt - Color: Red, Size: XL\"."
+msgstr "برای محصولات متغیر، نام ارسال‌شده به حسابفا فقط شامل مقدار ویژگی‌ها خواهد بود (مثلاً «پیراهن - قرمز، XL») به‌جای «پیراهن - رنگ: قرمز، سایز: XL»."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Keeps the purchase and sales titles you set in Hesabfa. Saving a product in the store will not replace them with the product name."
+msgstr "عنوان خرید و فروشی که در حسابفا تنظیم کرده‌اید حفظ می‌شود و با ذخیره محصول در فروشگاه، با نام محصول جایگزین نمی‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Saving a product in WooCommerce will not send it to Hesabfa. You will need to send products to Hesabfa manually."
+msgstr "با ذخیره محصول در ووکامرس، محصول به حسابفا ارسال نمی‌شود و باید محصولات را به‌صورت دستی به حسابفا ارسال کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Changing a product's price in WooCommerce will not change its price in Hesabfa. Useful when prices are managed only in Hesabfa."
+msgstr "تغییر قیمت محصول در ووکامرس، قیمت آن را در حسابفا تغییر نمی‌دهد. مناسب زمانی که قیمت‌ها فقط در حسابفا مدیریت می‌شوند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Saving a product in WooCommerce will not change the item's barcode in Hesabfa."
+msgstr "ذخیره محصول در ووکامرس، بارکد کالا را در حسابفا تغییر نمی‌دهد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Saving a product in WooCommerce will not change the item's category in Hesabfa."
+msgstr "ذخیره محصول در ووکامرس، دسته‌بندی کالا را در حسابفا تغییر نمی‌دهد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Saving a product in WooCommerce will not change the item's product code field in Hesabfa."
+msgstr "ذخیره محصول در ووکامرس، فیلد کد محصول کالا را در حسابفا تغییر نمی‌دهد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "If a product is on sale, the invoice line uses the regular price and the difference from the sale price is recorded as a discount."
+msgstr "اگر محصول قیمت فروش ویژه داشته باشد، در فاکتور قیمت عادی ثبت می‌شود و اختلاف آن با قیمت فروش ویژه به‌عنوان تخفیف ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "What should happen to the WooCommerce sale price when the product's price changes in Hesabfa."
+msgstr "مشخص می‌کند وقتی قیمت کالا در حسابفا تغییر کند، قیمت فروش ویژه محصول در ووکامرس چه تغییری کند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Adds a note box to product pages. What the customer writes is saved with that product in the warehouse receipt in Hesabfa."
+msgstr "یک کادر توضیحات به صفحه محصول اضافه می‌کند. متنی که مشتری می‌نویسد، همراه همان کالا در رسید انبار حسابفا ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The customer cannot add the product to the cart until the note is filled in. Works only when the product note is enabled."
+msgstr "تا مشتری توضیحات را وارد نکند، نمی‌تواند محصول را به سبد خرید اضافه کند. فقط وقتی کار می‌کند که توضیحات محصول فعال باشد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Which address of the order is saved as the customer's address in Hesabfa: the billing (invoice) address or the delivery address."
+msgstr "مشخص می‌کند کدام آدرس سفارش به‌عنوان آدرس مشتری در حسابفا ثبت شود: آدرس صورتحساب یا آدرس تحویل."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Customers created in Hesabfa are placed in this group (under People). Write the name exactly as you want it to appear in Hesabfa."
+msgstr "مشتریانی که در حسابفا ایجاد می‌شوند در این گروه (زیرمجموعه اشخاص) قرار می‌گیرند. نام گروه را دقیقاً همان‌طور که می‌خواهید در حسابفا دیده شود بنویسید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "If turned off, customers are saved in Hesabfa without a group and the group above is ignored."
+msgstr "اگر غیرفعال باشد، مشتریان بدون گروه در حسابفا ثبت می‌شوند و گروه بالا نادیده گرفته می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "When a customer registers or changes their account details in the store, they are created or updated as a contact in Hesabfa automatically."
+msgstr "وقتی مشتری در فروشگاه ثبت‌نام کند یا اطلاعات حساب خود را تغییر دهد، به‌صورت خودکار به‌عنوان شخص در حسابفا ثبت یا به‌روز می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "At checkout, checks that the national code belongs to the owner of the entered mobile number. The national code field must be shown at checkout."
+msgstr "هنگام پرداخت بررسی می‌شود که کد ملی وارد‌شده متعلق به صاحب شماره موبایل وارد‌شده باشد. برای کارکرد، فیلد کد ملی باید در صفحه پرداخت فعال باشد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The phone number the customer enters is also saved in the Mobile field of the contact in Hesabfa."
+msgstr "شماره تلفنی که مشتری وارد می‌کند، در فیلد موبایل شخص در حسابفا هم ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The order's invoice is saved in Hesabfa when the order reaches one of these statuses. You can select more than one."
+msgstr "وقتی سفارش به یکی از این وضعیت‌ها برسد، فاکتور آن در حسابفا ثبت می‌شود. می‌توانید چند وضعیت را انتخاب کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "When an order reaches one of these statuses, a sales return invoice is saved for it in Hesabfa."
+msgstr "وقتی سفارش به یکی از این وضعیت‌ها برسد، برای آن فاکتور برگشت از فروش در حسابفا ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Invoices are saved in Hesabfa under this project. Leave it on \"Choose\" if you do not use projects."
+msgstr "فاکتورها با این پروژه در حسابفا ثبت می‌شوند. اگر از پروژه استفاده نمی‌کنید، چیزی انتخاب نکنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "This salesman is set on every invoice saved in Hesabfa."
+msgstr "این فروشنده (بازاریاب) روی همه فاکتورهای ثبت‌شده در حسابفا تنظیم می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The salesman's commission percentage recorded on each invoice. Applies only when a salesman is selected."
+msgstr "درصد پورسانت فروشنده که روی هر فاکتور ثبت می‌شود. فقط وقتی فروشنده انتخاب شده باشد اعمال می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Invoices are saved as drafts in Hesabfa so you can review them before they are finalized."
+msgstr "فاکتورها به‌صورت پیش‌نویس در حسابفا ثبت می‌شوند تا پیش از نهایی شدن بتوانید آن‌ها را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "All invoices are saved under one fixed contact in Hesabfa (e.g. \"Online store customer\") instead of a separate contact per customer. Enter that contact's code in the next field."
+msgstr "همه فاکتورها به‌جای ثبت برای هر مشتری، به نام یک شخص ثابت در حسابفا ثبت می‌شوند (مثلاً «مشتری فروشگاه اینترنتی»). کد این شخص را در فیلد بعدی وارد کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The Hesabfa contact code that all invoices are saved under when the fixed invoice contact option is on."
+msgstr "کد شخصی در حسابفا که وقتی گزینه شخص ثابت فاکتور فعال است، همه فاکتورها به نام او ثبت می‌شوند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "How the order's shipping cost is recorded: as the invoice's freight amount, as a service line (needs a service code), or in a contact's account (needs a contact code)."
+msgstr "نحوه ثبت هزینه ارسال سفارش: به‌عنوان هزینه حمل فاکتور، به‌عنوان یک ردیف خدمت (نیازمند کد خدمت) یا در حساب یک شخص (نیازمند کد شخص)."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The code of the service you defined in Hesabfa for shipping. Required when shipping is saved as a service."
+msgstr "کد خدمتی که برای هزینه ارسال در حسابفا تعریف کرده‌اید. وقتی هزینه ارسال به‌عنوان خدمت ثبت می‌شود الزامی است."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The code of the Hesabfa contact (e.g. the courier) whose account the shipping cost is recorded in. Required when shipping is saved to a contact's account."
+msgstr "کد شخصی در حسابفا (مثلاً پیک یا شرکت پستی) که هزینه ارسال در حساب او ثبت می‌شود. وقتی هزینه ارسال در حساب شخص ثبت می‌شود الزامی است."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "For Dokan multi-vendor stores: save one invoice for the whole (parent) order, or a separate invoice for each vendor's sub-order."
+msgstr "برای فروشگاه‌های چندفروشنده دکان: یک فاکتور برای کل سفارش (سفارش اصلی) ثبت شود، یا برای سفارش هر فروشنده یک فاکتور جداگانه."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The payment receipt is saved in Hesabfa when the order reaches one of these statuses."
+msgstr "وقتی سفارش به یکی از این وضعیت‌ها برسد، دریافت وجه آن در حسابفا ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The Hesabfa bank or cash account that payments made with this payment method are recorded in."
+msgstr "حساب بانک یا صندوقی در حسابفا که دریافت‌های این روش پرداخت در آن ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The fee percentage this payment method deducts (e.g. the bank gateway fee). If left at 0, the default fee percentage below is used."
+msgstr "درصد کارمزدی که این روش پرداخت کسر می‌کند (مثلاً کارمزد درگاه بانکی). اگر ۰ بماند، درصد کارمزد پیش‌فرض پایین صفحه استفاده می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "First option: every payment is recorded in the default bank below, whatever the payment method. Second option: each payment method uses the account selected for it above."
+msgstr "گزینه اول: همه دریافت‌ها، صرف‌نظر از روش پرداخت، در بانک پیش‌فرض زیر ثبت می‌شوند. گزینه دوم: هر روش پرداخت در حسابی که بالاتر برایش انتخاب کرده‌اید ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The code of the Hesabfa bank used when the default bank option is selected."
+msgstr "کد بانکی در حسابفا که وقتی گزینه بانک پیش‌فرض انتخاب شده باشد استفاده می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Used for any payment method whose own fee percentage is empty or 0."
+msgstr "برای هر روش پرداختی که درصد کارمزد آن خالی یا ۰ باشد استفاده می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Payments are recorded in the \"Cash in transit\" account in Hesabfa instead of directly in the bank. This account must exist in Hesabfa."
+msgstr "دریافت‌ها به‌جای ثبت مستقیم در بانک، در حساب «وجوه در راه» حسابفا ثبت می‌شوند. این حساب باید در حسابفا وجود داشته باشد."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "If the invoice already has receipts in Hesabfa, they are deleted and the new payment is saved, so the invoice is not paid twice. If off, an already paid invoice is left unchanged."
+msgstr "اگر فاکتور از قبل در حسابفا دریافت داشته باشد، دریافت‌های قبلی حذف و دریافت جدید ثبت می‌شود تا فاکتور دو بار پرداخت نشود. اگر غیرفعال باشد، فاکتوری که قبلاً پرداخت شده تغییری نمی‌کند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "By default, no receipt is saved for card transfer and cash on delivery orders, because the money has not been received yet. Turn this on to save receipts for them too."
+msgstr "به‌طور پیش‌فرض برای سفارش‌های کارت به کارت و پرداخت در محل دریافتی ثبت نمی‌شود، چون پول هنوز دریافت نشده است. با فعال کردن این گزینه، برای آن‌ها هم دریافت ثبت می‌شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Connects the plugin to your business in Hesabfa. In Hesabfa, go to Settings > Financial Settings > API, copy the API key and paste it here."
+msgstr "افزونه را به کسب‌وکار شما در حسابفا متصل می‌کند. در حسابفا به تنظیمات > تنظیمات مالی > API بروید، کلید API را کپی کرده و اینجا وارد کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Used together with the API key to log in to your business. You can find it on the same API page in Hesabfa."
+msgstr "همراه با کلید API برای ورود به کسب‌وکار شما استفاده می‌شود. آن را در همان صفحه API حسابفا پیدا می‌کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The Hesabfa server the plugin connects to. If the connection fails, try the other address."
+msgstr "سرور حسابفا که افزونه به آن متصل می‌شود. اگر اتصال برقرار نشد، آدرس دیگر را امتحان کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "By Hesabfa: the plugin adds the fields below to the checkout page itself. By postmeta: if another plugin already collects these fields, enter the meta key each one is saved under so it can be read from there."
+msgstr "توسط حسابفا: افزونه خودش فیلدهای زیر را به صفحه پرداخت اضافه می‌کند. توسط postmeta: اگر افزونه دیگری این فیلدها را دریافت می‌کند، کلید متای هر فیلد را وارد کنید تا مقدار از همان‌جا خوانده شود."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "All three webhook slots are occupied. WordPress checks for changes every 20 minutes and retries registration hourly. Free a slot for real-time updates."
+msgstr "هر سه جایگاه وب‌هوک پر است. وردپرس هر ۲۰ دقیقه تغییرات را بررسی می‌کند و هر ساعت برای ثبت وب‌هوک دوباره تلاش می‌کند. برای همگام‌سازی لحظه‌ای یک جایگاه آزاد کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "All three webhook slots are occupied and fallback sync is off. Enable fallback sync or free a slot and save the API settings again."
+msgstr "هر سه جایگاه وب‌هوک پر است و همگام‌سازی پشتیبان خاموش است. همگام‌سازی پشتیبان را روشن کنید یا یک جایگاه آزاد کنید و سپس تنظیمات ارتباط را دوباره ذخیره کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Select a webhook and confirm disconnection."
+msgstr "یک وب‌هوک را انتخاب و قطع ارتباط آن را تأیید کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The webhook list changed or could not be read. Review it and select again."
+msgstr "فهرست وب‌هوک‌ها تغییر کرده یا دریافت نشده است. فهرست را بررسی و دوباره انتخاب کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Hesabfa did not confirm the empty URL. Check the webhook list."
+msgstr "حسابفا خالی کردن آدرس را تأیید نکرد. فهرست وب‌هوک‌ها را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "The slot could not be verified as free. Refresh the list."
+msgstr "آزاد شدن جایگاه تأیید نشد. صفحه را دوباره بارگذاری کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Slot %d is free. Save the API settings to register this store."
+msgstr "جایگاه %d آزاد شد. برای ثبت وب‌هوک این فروشگاه، تنظیمات ارتباط را ذخیره کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Business webhooks"
+msgstr "مدیریت وب‌هوک‌های کسب‌وکار"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Could not load webhooks. Refresh this page to try again."
+msgstr "دریافت فهرست وب‌هوک‌ها امکان‌پذیر نبود. صفحه را دوباره بارگذاری کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Slot"
+msgstr "جایگاه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Destination (routing details only)"
+msgstr "آدرس مقصد (بدون توکن)"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Status"
+msgstr "وضعیت"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Free"
+msgstr "آزاد"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "This store"
+msgstr "همین فروشگاه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "In use"
+msgstr "در حال استفاده"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "I understand that the selected destination will stop receiving changes from Hesabfa."
+msgstr "تأیید می‌کنم که پس از آزادسازی، مقصد انتخاب‌شده دیگر تغییرات حسابفا را دریافت نمی‌کند."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Release selected slot"
+msgstr "آزادسازی جایگاه انتخاب‌شده"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Replace selected destination with this store"
+msgstr "جایگزینی آدرس انتخاب‌شده با آدرس این فروشگاه"
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "Could not verify the new destination. Check the webhook list before retrying."
+msgstr "ثبت آدرس جدید تأیید نشد. پیش از تلاش دوباره، فهرست وب‌هوک‌ها را بررسی کنید."
+
+#: admin/partials/hesabfa-admin-setting.php
+msgid "This store is now registered in slot %d."
+msgstr "آدرس این فروشگاه در جایگاه %d ثبت شد."
+
+msgid "Operation failed. Please check the Hesabfa log."
+msgstr "عملیات انجام نشد. گزارش افزونه حسابفا را بررسی کنید."
+
+msgid "Checking linked products…"
+msgstr "در حال بررسی کالاهای متصل…"
+
+msgid "Pause check"
+msgstr "توقف موقت"
+
+msgid "Continue check"
+msgstr "ادامهٔ بررسی"
+
+msgid "Check again"
+msgstr "بررسی دوباره"
+
+msgid "Paused. Results are partial."
+msgstr "بررسی متوقف شده و نتایج هنوز کامل نیست."
+
+msgid "Waiting before the next batch."
+msgstr "مکث کوتاه تا بررسی گروه بعدی…"
+
+msgid "Hesabfa request limit reached. This batch will be retried after the pause."
+msgstr "تعداد درخواست‌های حسابفا به سقف مجاز رسید. این گروه پس از مکث دوباره بررسی می‌شود."
+
+msgid "Hesabfa is still limiting requests. Continue later."
+msgstr "محدودیت درخواست حسابفا همچنان برقرار است. کمی بعد بررسی را ادامه دهید."
+
+msgid "Check interrupted. Review the connection and log, then continue from this batch."
+msgstr "بررسی ناتمام ماند. اتصال و گزارش خطاها را بررسی کنید و از همین گروه ادامه دهید."
+
+msgid "Connection or comparison settings changed. Start a new check."
+msgstr "اتصال یا تنظیمات مقایسه تغییر کرد. بررسی را از ابتدا شروع کنید."
+
+msgid "Access denied or session expired. Refresh the page to check again."
+msgstr "مجوز دسترسی ندارید یا نشست شما پایان یافته است. صفحه را دوباره بارگذاری کنید."
+
+msgid "Check complete."
+msgstr "بررسی پایان یافت."
+
+msgid "No linked products found."
+msgstr "کالای متصلی پیدا نشد."
+
+msgid "All comparable values match."
+msgstr "قیمت و موجودی همهٔ موارد قابل مقایسه یکسان است."
+
+msgid "Some values could not be verified. See Incomplete comparisons."
+msgstr "بعضی مقادیر قابل بررسی نبودند. فیلتر «بررسی ناقص» را ببینید."
+
+msgid "No rows match this filter."
+msgstr "ردیفی با این شرایط پیدا نشد."
+
+msgid "Unavailable"
+msgstr "نامشخص"
+
+msgid "Not set"
+msgstr "ثبت نشده"
+
+msgid "Not managed here"
+msgstr "بدون موجودی مستقل"
+
+msgid "Price and stock differences"
+msgstr "مغایرت قیمت و موجودی کالاها"
+
+msgid "Compare linked products and variations using regular prices, the selected price list and warehouse, even if automatic updates are off. Only independently managed stock is checked. No products are changed."
+msgstr "قیمت عادی کالاها و تنوع‌های متصل با لیست قیمت انتخابی و موجودی مستقل آن‌ها با انبار انتخابی حسابفا مقایسه می‌شود. حتی اگر به‌روزرسانی خودکار خاموش باشد، می‌توانید گزارش بگیرید. اطلاعات هیچ کالایی تغییر نمی‌کند."
+
+msgid "Keep this tab open. Small batches pause when the tab is hidden. Results are cleared on reload."
+msgstr "این برگه را باز نگه دارید. با رفتن به برگه‌ای دیگر، بررسی پس از گروه جاری متوقف می‌شود و با بازگشت ادامه می‌یابد. با بارگذاری دوبارهٔ صفحه نتایج پاک می‌شوند."
+
+msgid "Find differences"
+msgstr "یافتن مغایرت‌ها"
+
+msgid "Products checked"
+msgstr "بررسی‌شده"
+
+msgid "Differences"
+msgstr "دارای مغایرت"
+
+msgid "Price differences"
+msgstr "مغایرت قیمت"
+
+msgid "Stock differences"
+msgstr "مغایرت موجودی"
+
+msgid "Incomplete comparisons"
+msgstr "بررسی ناقص"
+
+msgid "Filter results"
+msgstr "فیلتر نتایج"
+
+msgid "All differences"
+msgstr "همهٔ مغایرت‌ها"
+
+msgid "Product name, ID or code"
+msgstr "نام، شناسه یا کد کالا"
+
+msgid "Store currency"
+msgstr "واحد پول فروشگاه"
+
+msgid "Product / variation"
+msgstr "کالا یا تنوع"
+
+msgid "Hesabfa code"
+msgstr "کد حسابفا"
+
+msgid "Store price"
+msgstr "قیمت فروشگاه"
+
+msgid "Hesabfa price"
+msgstr "قیمت حسابفا"
+
+msgid "Store stock"
+msgstr "موجودی فروشگاه"
+
+msgid "Hesabfa stock"
+msgstr "موجودی حسابفا"
+
+msgid "Update this product"
+msgstr "به‌روزرسانی این کالا"
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "Update selected"
+msgstr "به‌روزرسانی انتخاب‌شده‌ها"
+
+msgid "Resolve all differences"
+msgstr "رفع همهٔ مغایرت‌ها"
+
+msgid "Choose what to update"
+msgstr "انتخاب نوع به‌روزرسانی"
+
+msgid "Price only"
+msgstr "فقط قیمت"
+
+msgid "Stock only"
+msgstr "فقط موجودی"
+
+msgid "Price and stock"
+msgstr "قیمت و موجودی"
+
+msgid "Select eligible rows on this page"
+msgstr "انتخاب ردیف‌های مجاز این صفحه"
+
+msgid "Select product"
+msgstr "انتخاب کالا"
+
+msgid "Update WooCommerce from Hesabfa"
+msgstr "به‌روزرسانی ووکامرس از حسابفا"
+
+msgid "Only reported differences are updated. The Catalog settings for sale prices apply."
+msgstr "فقط موارد دارای مغایرت به‌روز می‌شوند. برای قیمت ویژه، تنظیمات تب «محصولات» اعمال می‌شود."
+
+msgid "Both updates are disabled in the Catalog tab. You can only view the report."
+msgstr "دریافت قیمت و موجودی در تب «محصولات» غیرفعال است. فقط می‌توانید گزارش را ببینید."
+
+msgid "Price updates are disabled in the Catalog tab."
+msgstr "دریافت قیمت در تب «محصولات» غیرفعال است."
+
+msgid "Stock updates are disabled in the Catalog tab."
+msgstr "دریافت موجودی در تب «محصولات» غیرفعال است."
+
+msgid "Catalog settings"
+msgstr "تنظیمات محصولات"
+
+msgid "Apply the latest Hesabfa values to WooCommerce?"
+msgstr "آخرین مقادیر حسابفا روی کالاهای ووکامرس اعمال شود؟"
+
+msgid "This includes every page, even rows outside the current filter or search."
+msgstr "این عملیات همهٔ صفحه‌ها را در بر می‌گیرد، حتی ردیف‌هایی که با جست‌وجو یا فیلتر پنهان شده‌اند."
+
+msgid "Includes your selections on other pages."
+msgstr "انتخاب‌های شما در صفحه‌های دیگر نیز لحاظ می‌شود."
+
+msgid "Updating products…"
+msgstr "در حال به‌روزرسانی کالاها…"
+
+msgid "Updated"
+msgstr "به‌روزرسانی شد"
+
+msgid "Already matched"
+msgstr "از قبل یکسان بود"
+
+msgid "Needs review"
+msgstr "نیازمند بررسی"
+
+msgid "Some rows could not be updated safely. Check the links and log, then run a new comparison."
+msgstr "برخی ردیف‌ها به‌روز نشدند. پیوند کالاها و گزارش خطاها را بررسی کنید و دوباره مغایرت بگیرید."
+
+msgid "Updates were stopped. Check the Catalog settings and run a new comparison."
+msgstr "به‌روزرسانی متوقف شد. تنظیمات تب «محصولات» را بررسی کنید و دوباره مغایرت بگیرید."
+
+msgid "The last batch could not be verified. Run a new comparison before continuing."
+msgstr "نتیجهٔ گروه آخر قابل تأیید نیست. پیش از ادامه دوباره مغایرت بگیرید."
+
+msgid "Stop after this batch"
+msgstr "توقف بعد از این گروه"
+
+msgid "Updates stopped. Completed changes were kept."
+msgstr "به‌روزرسانی متوقف شد. تغییرات انجام‌شده باقی می‌مانند."
+
+msgid "Product update finished."
+msgstr "به‌روزرسانی کالاها پایان یافت."
+
+msgid "Not applicable"
+msgstr "قابل اعمال نیست"
+
+msgid "Update type"
+msgstr "نوع به‌روزرسانی"
+
+msgid "Row action"
+msgstr "عملیات ردیف"
+
+msgid "Waiting for the report to finish."
+msgstr "پس از پایان بررسی، امکان به‌روزرسانی فعال می‌شود."
+
+msgid "Check linked products and variations against the selected price list and warehouse. The check itself does not change regular prices or independently managed stock."
+msgstr "قیمت عادی کالاها و تنوع‌های متصل با لیست قیمت انتخابی و موجودی مستقل آن‌ها با انبار انتخابی حسابفا مقایسه می‌شود. گرفتن گزارش تغییری در کالاها ایجاد نمی‌کند."
+
+msgid "The registered webhook URL matches this store."
+msgstr "نشانی وب‌هوک ثبت‌شده در حسابفا با نشانی فعلی فروشگاه مطابقت دارد."
+
+msgid "The current webhook URL is missing or outdated in Hesabfa. Save the connection settings again."
+msgstr "نشانی فعلی وب‌هوک در حسابفا ثبت نشده یا تغییر کرده است. تنظیمات اتصال را دوباره ذخیره کنید."
+
+msgid "All three webhook slots belong to other destinations. Review the business webhooks before changing any slot."
+msgstr "هر سه جایگاه وب‌هوک به مقصدهای دیگری اختصاص دارند. پیش از هر تغییری، وب‌هوک‌های کسب‌وکار را بررسی کنید."
+
+msgid "Could not read the registered webhooks from Hesabfa. Check the log for GetChangeHook."
+msgstr "دریافت فهرست وب‌هوک‌ها از حسابفا ناموفق بود. در گزارش، پیام GetChangeHook را بررسی کنید."
+
+msgid "The webhook URL must use HTTPS. Check the WordPress site address."
+msgstr "نشانی وب‌هوک باید با HTTPS شروع شود. نشانی سایت را در تنظیمات وردپرس بررسی کنید."
+
+msgid "The initial history scan will resume on the next periodic sync."
+msgstr "بررسی اولیهٔ سابقهٔ تغییرات در اجرای بعدی همگام‌سازی دوره‌ای ادامه پیدا می‌کند."
+
+msgid "This store (outdated address)"
+msgstr "همین فروشگاه (نشانی قدیمی)"
+
+msgid "Last authenticated webhook arrival"
+msgstr "آخرین دریافت وب‌هوک معتبر"
+
+msgid "Last successful webhook processing"
+msgstr "آخرین پردازش موفق وب‌هوک"
+
+msgid "Last periodic sync attempt"
+msgstr "آخرین تلاش برای همگام‌سازی دوره‌ای"
+
+msgid "Last change ID"
+msgstr "شناسهٔ آخرین تغییر"
+
+msgid "Automatic stock updates are disabled in product settings."
+msgstr "به‌روزرسانی خودکار موجودی در تنظیمات کالاها غیرفعال است."

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112" fill="none">
+  <g fill="#dbedee">
+    <circle cx="56" cy="59" r="47"/>
+    <circle cx="168" cy="54" r="41"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke="#214560">
+    <path d="M16 91h186" stroke="#a6cdd3"/>
+    <!-- Storefront -->
+    <rect x="25" y="39" width="64" height="51" rx="3" fill="#fff"/>
+    <path d="M24 49l-4-3 8-21h58l8 21-6 3" fill="#ffbf32"/>
+    <path d="M20 46a7.4 7.4 0 0 0 14.8 0 7.4 7.4 0 0 0 14.8 0 7.4 7.4 0 0 0 14.8 0 7.4 7.4 0 0 0 14.8 0A7.4 7.4 0 0 0 94 46" fill="#ffbf32"/>
+    <path d="M34.8 46 40 25h12l-2.4 21a7.4 7.4 0 0 1-14.8 0zm29.6 0L62 25h12l5.2 21a7.4 7.4 0 0 1-14.8 0z" fill="#fff"/>
+    <path d="M35 91V62h17v29" fill="#39959a"/>
+    <rect x="60" y="62" width="20" height="17" rx="2" fill="#c9eeec"/>
+    <path d="m66 71 3-3m1 6 5-5" stroke="#fff"/>
+    <!-- Bidirectional exchange -->
+    <path d="M103 48h27l-5-5m5 5-5 5m5 10h-27l5-5m-5 5 5 5" stroke="#06727a"/>
+    <!-- Accounting ledger -->
+    <rect x="146" y="19" width="48" height="70" rx="5" fill="#429aa0"/>
+    <rect x="142" y="22" width="47" height="68" rx="4" fill="#fff"/>
+    <path d="M151 22v68M157 35h24"/>
+    <path d="M158 60v-7m9 7V42m9 18V48" stroke-width="5" stroke="#269499"/>
+    <path d="M158 70h23m-23 8h11" stroke="#a6cdd3"/>
+    <circle cx="192" cy="78" r="15" fill="#ffc03c"/>
+    <circle cx="192" cy="78" r="9" stroke="#fff3b9"/>
+    <path d="M192 74v8"/>
+    <path d="M17 16v8m-4-4h8m181 9v8m-4-4h8M111 19v6m-3-3h6" stroke="#e7a111"/>
+  </g>
+</svg>
