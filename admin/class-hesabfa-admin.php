@@ -68,6 +68,8 @@ class hesabfa_Admin
         wp_localize_script($this->plugin_name, 'hesabfaAdmin', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce(self::AJAX_NONCE_ACTION),
+            'openingJob' => $hook_suffix === 'toplevel_page_hesabfa-option'
+                ? hesabfa_Admin_Functions::pendingOpeningQuantityJob() : [],
             'pendingProductJobs' => $hook_suffix === 'toplevel_page_hesabfa-option'
                 ? hesabfa_Admin_Functions::pendingProductExportGuids() : [],
             'unsavedChanges' => __('Unsaved changes', 'hesabfa'),
@@ -347,67 +349,40 @@ class hesabfa_Admin
             if (function_exists('wp_raise_memory_limit')) {
                 wp_raise_memory_limit('admin');
             }
-
-            $batch = (int) self::ajaxText('batch', '1');
-            $totalBatch = (int) self::ajaxText('totalBatch', '0');
-            $total = (int) self::ajaxText('total', '0');
-            $updateCount = (int) self::ajaxText('updateCount', '0');
-
             $func = new hesabfa_Admin_Functions();
-            $result = $func->exportOpeningQuantity($batch, $totalBatch, $total, $updateCount);
-            $result['usedJob'] = !empty($result['jobPending']) || hesabfa_Admin_Functions::lastSaveUsedJob();
-
-            if (!empty($result['jobPending'])) {
-            } else if ($result['error']) {
-                if ($result['errorType'] == 'shareholderError') {
-                    $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=false&shareholderError=true');
-                } else if ($result['errorType'] == 'noProduct') {
-                    $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=false&noProduct=true');
-                } else {
-                    $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=false');
-                }
-            } else {
-                if ($result["done"] == true)
-                    update_option('hesabfa_use_export_product_opening_quantity', true);
-                $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=true');
-            }
-
-            wp_send_json($result);
+            $updated = 0;
+            $result = $func->exportOpeningQuantity((int) self::ajaxText('batch', '1'), 0, 0, $updated, self::ajaxText('run'));
+            $this->sendOpeningQuantityResult($result);
         }
     }
+
     public function adminExportProductsOpeningQuantityJobStatusCallback()
     {
         if (is_admin() && wp_doing_ajax()) {
-            if (function_exists('wp_raise_memory_limit')) {
-                wp_raise_memory_limit('admin');
-            }
-
-            $guid = self::ajaxText('guid');
-            $total = (int) self::ajaxText('total', '0');
-            $updateCount = (int) self::ajaxText('updateCount', '0');
-            $expectedCount = (int) self::ajaxText('expectedCount', '0');
-
             $func = new hesabfa_Admin_Functions();
-            $result = $func->checkOpeningQuantityExportJob($guid, $total, $updateCount, $expectedCount);
-            $result['usedJob'] = true;
-
-            if (empty($result['jobPending'])) {
-                if ($result['error']) {
-                    if ($result['errorType'] == 'shareholderError') {
-                        $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=false&shareholderError=true');
-                    } else {
-                        $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=false');
-                    }
-                } else {
-                    if (!empty($result["done"]))
-                        update_option('hesabfa_use_export_product_opening_quantity', true);
-                    $result["redirectUrl"] = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=true');
-                }
-            }
-
-            wp_send_json($result);
+            $result = $func->checkOpeningQuantityExportJob(self::ajaxText('guid'), 0, 0);
+            $this->sendOpeningQuantityResult($result);
         }
     }
+
+    private function sendOpeningQuantityResult(array $result): void
+    {
+        $url = admin_url('admin.php?page=hesabfa-option&tab=export&productOpeningQuantityExportResult=');
+        $result['usedJob'] = !empty($result['jobPending']);
+        if (!empty($result['error'])) {
+            $type = $result['errorType'] ?? 'other';
+            $result['redirectUrl'] = $url . 'false';
+            if (in_array($type, ['shareholderError', 'noProduct'], true)) {
+                $result['redirectUrl'] .= '&' . $type . '=true';
+            }
+        } elseif (!empty($result['done'])) {
+            update_option('hesabfa_use_export_product_opening_quantity', true);
+            $result['redirectUrl'] = $url . 'true';
+        }
+        wp_send_json($result);
+    }
+
+
     public function adminExportCustomersCallback()
     {
         if (is_admin() && wp_doing_ajax()) {
@@ -1123,9 +1098,7 @@ class hesabfa_Admin
             }
 
             if (in_array((string) $to, $returnStatuses, true)) {
-                $order = wc_get_order($id_order);
-                $originalInvoiceCode = $order ? $order->get_meta('orderhesabfaOrderCode', true) : '';
-                $function->setOrder($id_order, 2, $originalInvoiceCode);
+                $function->setOrder($id_order, 2);
             }
         } catch (\Throwable $e) {
             hesabfaLogService::writeLogStr('Hesabfa: order status hook failed for order ' . $id_order . ' - ' . $e->getMessage() . ' in ' . basename($e->getFile()) . ':' . $e->getLine());

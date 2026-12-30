@@ -436,110 +436,107 @@
         });
     }
 
-    $(function () {
+    const openingButton = '#hesabfa-export-product-opening-quantity-submit';
+    const openingForm = '#hesabfa_export_products_opening_quantity';
+    const openingAction = 'hesabfa_adminExportProductsOpeningQuantity';
+    let openingBusy = false;
+    let openingGuid = (window.hesabfaAdmin && window.hesabfaAdmin.openingJob || {}).jobGuid || '';
 
-        $('#hesabfa_export_products_opening_quantity').submit(function () {
-
-            $('#hesabfa-export-product-opening-quantity-submit').attr('disabled', 'disabled');
-            $('#hesabfa-export-product-opening-quantity-submit').removeClass('button-primary');
-            $('#hesabfa-export-product-opening-quantity-submit').html('<i class="ofwc-spinner"></i> استخراج موجودی اول دوره...');
-            $('#hesabfa-export-product-opening-quantity-submit i.spinner').show();
-
-            $('#exportProductsOpeningQuantityProgress').show();
-            $('#exportProductsOpeningQuantityProgressBar').css('width', 0 + '%').attr('aria-valuenow', 0);
-
-            exportProductsOpeningQuantity(1, 1, 1);
-
-            return false;
-        });
-    });
-
-    function exportProductsOpeningQuantity(batch, totalBatch, total, updateCount) {
-        var data = {
-            'action': 'hesabfa_adminExportProductsOpeningQuantity',
-            'batch': batch,
-            'totalBatch': totalBatch,
-            'total': total,
-            'updateCount': updateCount || 0
-        };
-        $.post(ajaxurl, data, function (response) {
-            if ('failed' !== response) {
-                const res = parseAjaxResponse(response);
-
-                showJobNoteIfUsed('#exportProductsOpeningQuantityProgressBar', res.usedJob);
-
-                if (res.jobPending && res.jobGuid) {
-
-                    const percent = res.jobPercent ? Math.round(res.jobPercent) : 0;
-                    $('#exportProductsOpeningQuantityProgressBar').css('width', percent + '%').attr('aria-valuenow', percent);
-                    saveJobState('hesabfa_export_job_opening_quantity', {
-                        guid: res.jobGuid, total: res.total, updateCount: res.updateCount, expectedCount: res.jobItemCount || 0
-                    });
-                    setTimeout(() => {
-                        pollOpeningQuantityJob(res.jobGuid, res.total, res.updateCount, res.jobItemCount || 0, 0);
-                    }, 2000);
-                    return false;
-                }
-
-                res.batch = parseInt(res.batch);
-                if (res.batch < res.totalBatch) {
-                    let progress = (res.batch * 100) / res.totalBatch;
-                    progress = Math.round(progress);
-                    $('#exportProductsOpeningQuantityProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
-                    exportProductsOpeningQuantity(res.batch + 1, res.totalBatch, res.total, res.updateCount);
-                    return false;
-                } else {
-                    $('#exportProductsOpeningQuantityProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
-                    setTimeout(() => {
-                        top.location.replace(res.redirectUrl);
-                    }, 1000);
-                    return false;
-                }
-            } else {
-                alert('خطا در استخراج موجودی اول دوره');
-                return false;
-            }
-        });
+    function startOpeningQuantity(event) {
+        if (event) event.preventDefault();
+        const $button = $(openingButton);
+        if (openingBusy || !$button.length || $button.prop('disabled')) return false;
+        openingBusy = true;
+        $button.prop('disabled', true).removeClass('button-primary')
+            .html('<i class="ofwc-spinner"></i> استخراج موجودی اول دوره…');
+        $('#exportProductsOpeningQuantityProgress').show();
+        $('#exportProductsOpeningQuantityProgressBar').addClass('hesabfa-waiting')
+            .css('width', '0%').attr('aria-valuenow', null);
+        $('#exportProductsOpeningQuantityStatus').prop('hidden', false)
+            .text(openingGuid ? 'در حال دریافت نتیجه از حسابفا…' : 'در حال بررسی موجودی و قیمت کالاهای متصل…');
+        requestOpeningQuantity(openingGuid ? {action: openingAction + 'JobStatus', guid: openingGuid}
+            : {action: openingAction, batch: 1}, 0);
+        return false;
     }
 
-    function pollOpeningQuantityJob(guid, total, updateCount, expectedCount, attempt) {
-        attempt = attempt || 0;
+    $(document).on('click', openingButton, startOpeningQuantity);
+    $(document).on('submit', openingForm, startOpeningQuantity);
+    $(function () {
+        if (openingGuid && $(openingForm).length) startOpeningQuantity();
+    });
 
-        if (attempt > 300) {
-            alert('پردازش این خروجی در حسابفا بیش از حد معمول طول کشیده است. هیچ خطایی رخ نداده و پردازش در حسابفا همچنان در حال انجام است. برای مشاهده نتیجه، همین صفحه را رفرش کنید.');
-            return;
-        }
-
-        const data = {
-            'action': 'hesabfa_adminExportProductsOpeningQuantityJobStatus',
-            'guid': guid,
-            'total': total,
-            'updateCount': updateCount,
-            'expectedCount': expectedCount
+    function requestOpeningQuantity(data, attempt) {
+        const $status = $('#exportProductsOpeningQuantityStatus');
+        const $bar = $('#exportProductsOpeningQuantityProgressBar');
+        const number = value => Number(value).toLocaleString('fa-IR');
+        const progress = (percent, text) => {
+            $bar.removeClass('hesabfa-waiting').css('width', percent + '%').attr('aria-valuenow', percent);
+            $status.text(text);
         };
-        $.post(ajaxurl, data, function (response) {
-            const res = parseAjaxResponse(response);
+        const stop = message => {
+            openingBusy = false;
+            $('#exportProductsOpeningQuantityProgress').hide();
+            $bar.removeClass('hesabfa-waiting');
+            $status.text(message);
+            $(openingButton).text(openingGuid ? 'پیگیری نتیجه در حسابفا' : 'استخراج موجودی اول دوره')
+                .prop('disabled', false).addClass('button-primary');
+        };
+        const unknown = () => stop(data.guid
+            ? 'دریافت نتیجه ممکن نشد. برای بررسی همان عملیات، «پیگیری نتیجه در حسابفا» را بزنید.'
+            : 'پاسخ معتبری از سرور نرسید. پیش از هر تلاش دوباره، گزارش خطاهای ووکامرس و موجودی اول دوره در حسابفا را بررسی کنید.');
 
-            showJobNoteIfUsed('#exportProductsOpeningQuantityProgressBar', res.usedJob);
-
-            if (res.jobPending) {
-                const percent = res.jobPercent ? Math.round(res.jobPercent) : 0;
-                $('#exportProductsOpeningQuantityProgressBar').css('width', percent + '%').attr('aria-valuenow', percent);
-                saveJobState('hesabfa_export_job_opening_quantity', {
-                    guid: guid, total: res.total || total, updateCount: res.updateCount, expectedCount: expectedCount
-                });
-                setTimeout(() => {
-                    pollOpeningQuantityJob(guid, res.total || total, res.updateCount, expectedCount, attempt + 1);
-                }, 2000);
+        // A failed submission may already have reached Hesabfa. Never replay it automatically.
+        $.ajax({
+            type: 'POST', url: (window.hesabfaAdmin && window.hesabfaAdmin.ajaxUrl) || ajaxurl,
+            data: data, dataType: 'json', timeout: 120000
+        }).fail(unknown).done(function (res) {
+            if (!res || typeof res.error !== 'boolean') return unknown();
+            if (res.error) {
+                if (res.errorType === 'unknownJob' || res.errorType === 'alreadyDone') {
+                    stop('این عملیات دیگر در صف پیگیری نیست. صفحه را تازه کنید و وضعیت موجودی را در حسابفا ببینید.');
+                    $(openingButton).prop('disabled', true);
+                    return;
+                }
+                openingGuid = '';
+                if (res.errorType === 'expired') {
+                    stop('آماده‌سازی متوقف شد. فهرست کالاها دیگر معتبر نیست. صفحه را دوباره بارگذاری کنید.');
+                    return;
+                }
+                if (res.errorType === 'noProduct') {
+                    stop('کالای متصل با موجودی و قیمت بیشتر از صفر پیدا نشد. چیزی به حسابفا ارسال نشد.');
+                    return;
+                }
+                if (res.errorType === 'shareholderError' && res.redirectUrl) {
+                    top.location.replace(res.redirectUrl);
+                    return;
+                }
+                stop('ثبت موجودی تأیید نشد. قبل از تکرار، گزارش رویدادها و موجودی اول دوره را در حسابفا بررسی کنید.');
                 return;
             }
-
-            clearJobState('hesabfa_export_job_opening_quantity');
-
-            $('#exportProductsOpeningQuantityProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
-            setTimeout(() => {
-                top.location.replace(res.redirectUrl);
-            }, 1000);
+            if (res.jobPending) {
+                openingGuid = res.jobGuid || data.guid;
+                if (!openingGuid) return unknown();
+                const percent = Math.min(100, Math.max(0, Number(res.jobPercent) || 0));
+                progress(80 + Math.floor(percent * 0.19), 'بررسی کالاها تمام شد. در حال ثبت در حسابفا…'
+                    + (percent ? ' ' + number(percent) + '٪ از مرحلهٔ ثبت' : ''));
+                if (attempt >= 300) return stop('هنوز نتیجه‌ای نرسیده است. برای بررسی دوباره، «پیگیری نتیجه در حسابفا» را بزنید.');
+                setTimeout(() => requestOpeningQuantity({action: openingAction + 'JobStatus', guid: openingGuid}, attempt + 1), 2000);
+                return;
+            }
+            if (res.done && res.redirectUrl) {
+                openingGuid = '';
+                progress(100, 'موجودی اول دوره برای ' + number(res.updateCount) + ' کالا ثبت شد.');
+                setTimeout(() => top.location.replace(res.redirectUrl), 1000);
+                return;
+            }
+            if (!data.guid && res.run && res.batch === data.batch && res.batch < res.totalBatch && res.total > 0) {
+                progress(Math.floor(80 * res.checked / res.total),
+                    number(res.checked) + ' از ' + number(res.total) + ' کالا بررسی شد. '
+                    + number(res.prepared) + ' کالا آمادهٔ ارسال است.');
+                requestOpeningQuantity({action: openingAction, batch: res.batch + 1, run: res.run}, 0);
+                return;
+            }
+            unknown();
         });
     }
 
@@ -1444,11 +1441,6 @@
     });
 
     $(function resumeOtherJobs() {
-        resumeJobIfPending(
-            'hesabfa_export_job_opening_quantity', '#hesabfa_export_products_opening_quantity', '#hesabfa-export-product-opening-quantity-submit',
-            '#exportProductsOpeningQuantityProgress', '#exportProductsOpeningQuantityProgressBar',
-            '<i class="ofwc-spinner"></i> استخراج موجودی اول دوره...', pollOpeningQuantityJob
-        );
         resumeJobIfPending(
             'hesabfa_export_job_customers', '#hesabfa_export_customers', '#hesabfa-export-customer-submit',
             '#exportCustomersProgress', '#exportCustomersProgressBar',

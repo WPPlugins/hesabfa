@@ -482,7 +482,7 @@ class hesabfa_Html_output {
         echo wp_kses($extra_fields_html, array(
             'input' => array('type' => true, 'aria-label' => true, 'id' => true, 'name' => true, 'value' => true, 'class' => true),
         ));
-        $type = $form_id === 'hesabfa_export_products' ? 'button' : 'submit';
+        $type = in_array($form_id, ['hesabfa_export_products', 'hesabfa_export_products_opening_quantity'], true) ? 'button' : 'submit';
         echo '<button type="' . esc_attr($type) . '" class="button button-primary hesabfa-f" id="' . esc_attr($button_id) . '" name="' . esc_attr($button_id) . '"' . ($button_disabled ? ' disabled' : '') . '>' . esc_html($button_label) . '</button>';
         if ($button_disabled && $form_id === 'hesabfa_sync_products') {
             echo ' <a href="' . esc_url(admin_url('admin.php?page=hesabfa-option&tab=catalog')) . '">' . esc_html__('Enable price or stock updates in product settings', 'hesabfa') . '</a>';
@@ -493,6 +493,8 @@ class hesabfa_Html_output {
             echo '</div>';
             if ($form_id === 'hesabfa_export_products') {
                 echo '<p id="exportProductsStatus" role="status" hidden></p>';
+            } elseif ($form_id === 'hesabfa_export_products_opening_quantity') {
+                echo '<p id="exportProductsOpeningQuantityStatus" role="status" hidden></p>';
             }
         }
         echo wp_kses_post($extra_after_progress_html);

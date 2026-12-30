@@ -1098,13 +1098,25 @@ class hesabfa_Admin_Functions
             $orderCode = $order->get_meta('orderhesabfaOrderCode', true);
             $returnOrderCode = $order->get_meta('returnOrderhesabfaOrderCode', true);
 
-            if ($orderType === 2 && !$orderCode)
-                return false;
+            // Resolve the reference from the refreshed order while holding the save lock.
+            $orderId = (int) $order->get_id();
+            $reference = (string) $orderId;
+            if ($orderType === 2) {
+                $reference = is_scalar($orderCode) ? trim((string) $orderCode) : '';
+                if ($reference === '' || $reference === '0') {
+                    hesabfaLogService::writeLogStr("Cannot save return for order $orderId: missing original Hesabfa invoice number.");
+                    return false;
+                }
+            }
 
             $number = $orderType === 2 ? $returnOrderCode : $orderCode;
 
             if (!$number && get_option('hesabfa_invoice_check_by_reference', 'no') === 'yes') {
-                $existingNumber = $this->findInvoiceNumberByReference($order->get_id(), $orderType);
+                $existingNumber = $this->findInvoiceNumberByReference($reference, $orderType, $orderId);
+                if ($existingNumber === '' && $orderType === 2 && $reference !== (string) $orderId) {
+                    // Older returns used the WooCommerce ID. Only recover one tagged for this order.
+                    $existingNumber = $this->findInvoiceNumberByReference((string) $orderId, $orderType, $orderId, true);
+                }
                 if ($existingNumber === null) {
                     hesabfaLogService::log(["Set Order: cannot check Hesabfa for an existing invoice of order $id_order, not saving it now to avoid a duplicate."]);
                     return false;
@@ -1198,10 +1210,10 @@ class hesabfa_Admin_Functions
             $invoice->ContactCode = $contactCode;
             $invoice->Date = $date;
             $invoice->DueDate = $date;
-            $invoice->Reference = $order->get_id();
+            $invoice->Reference = $reference;
             $invoice->Status = 2;
             $invoice->Tag = wp_json_encode(['id_order' => $id_order]);
-            if ($orderType === 2 && $reference) {
+            if ($orderType === 2) {
                 /* translators: %s: Original invoice number. */
                 $note = trim($note . "\n" . sprintf(__('Return of invoice %s', 'hesabfa'), $reference));
             }
@@ -1334,7 +1346,7 @@ class hesabfa_Admin_Functions
         }
     }
 
-    private function findInvoiceNumberByReference($reference, int $invoiceType): ?string
+    private function findInvoiceNumberByReference(string $reference, int $invoiceType, int $orderId, bool $requireOrderTag = false): ?string
     {
         $response = self::$hesabfaApi->invoiceGetInvoices(array(
             'Take'    => 20,
@@ -1352,11 +1364,12 @@ class hesabfa_Admin_Functions
             if (!isset($invoice->Reference, $invoice->Number) || (string) $invoice->Reference !== (string) $reference) {
                 continue;
             }
-            if (!empty($invoice->Tag) && is_string($invoice->Tag)) {
-                $tag = json_decode($invoice->Tag, true);
-                if (is_array($tag) && isset($tag['id_order']) && (int) $tag['id_order'] !== (int) $reference) {
-                    continue;
-                }
+            if (isset($invoice->InvoiceType) && (int) $invoice->InvoiceType !== $invoiceType) {
+                continue;
+            }
+            $tag = is_string($invoice->Tag ?? null) ? json_decode($invoice->Tag, true) : null;
+            if (isset($tag['id_order']) ? (int) $tag['id_order'] !== $orderId : $requireOrderTag) {
+                continue;
             }
             return (string) $invoice->Number;
         }
@@ -2605,182 +2618,119 @@ class hesabfa_Admin_Functions
         $batch = 1,
         $totalBatch = 0,
         $total = 0,
-        &$updateCount = null
+        &$updateCount = null,
+        $run = ''
     ) {
-        if ($updateCount === null) {
-            $updateCount = 0;
-        }
-
-        hesabfaLogService::writeLogStr(
-            "Export Opening Quantity - Batch {$batch} of {$totalBatch}"
-        );
-
-        self::$performanceMonitor->start(
-            'Export Opening Quantity',
-            ['batch' => $batch]
-        );
-
+        self::$lastSaveUsedJob = false;
+        $batch = (int) $batch;
+        $updateCount = 0;
+        self::$performanceMonitor->start('Export Opening Quantity', ['batch' => $batch]);
         try {
+            if (get_option('hesabfa_use_export_product_opening_quantity')) {
+                return ['error' => true, 'errorType' => 'alreadyDone'];
+            }
+            $pending = self::pendingOpeningQuantityJob();
+            if ($pending) {
+                return $pending;
+            }
 
-            $perPage = (int) apply_filters(
-                'hesabfa_export_opening_quantity_per_page',
-                50
-            );
+            // Only hydrate a bounded number of WC products per PHP request. Freeze the
+            // ID list, then keep just the three scalar fields needed by the API.
+            $key = 'hesabfa_opening_prep_' . get_current_user_id();
+            if ($batch === 1) {
+                $ids = $this->getLinkedProducts(-1, 0);
+                if (!$ids) {
+                    return ['error' => true, 'errorType' => 'noProduct'];
+                }
+                $state = [
+                    'run' => wp_generate_uuid4(),
+                    'account' => self::productExportAccount(),
+                    'size' => min(50, max(1, (int) apply_filters('hesabfa_export_opening_quantity_per_page', 50))),
+                    'ids' => $ids, 'items' => [], 'next' => 1,
+                ];
+            } else {
+                $state = get_transient($key);
+                if (!is_array($state) || $state['run'] !== $run || $state['next'] !== $batch
+                    || $state['account'] !== self::productExportAccount()) {
+                    hesabfaLogService::writeLogStr('Opening quantity preparation expired or out of sequence. Nothing sent.');
+                    return ['error' => true, 'errorType' => 'expired'];
+                }
+            }
 
-            $perPage = max(1, $perPage);
+            $total = count($state['ids']);
+            $size = $state['size'];
+            $totalBatch = (int) ceil($total / $size);
+            hesabfaLogService::writeLogStr("Export Opening Quantity - Batch {$batch} of {$totalBatch} ({$total} linked)");
+            $page = array_slice($state['ids'], ($batch - 1) * $size, $size);
+            $items = $this->buildOpeningQuantityItems($page);
+            foreach ($items as $item) {
+                $state['items'][] = $item;
+            }
+            $progress = [
+                'batch' => $batch, 'totalBatch' => $totalBatch, 'total' => $total,
+                'prepared' => count($state['items']), 'checked' => min($total, $batch * $size),
+                'run' => $state['run'], 'updateCount' => 0,
+            ];
 
-            if ($batch == 1) {
-                $total = $this->getLinkedProductsCount();
-                if ($total > self::JOB_ITEM_THRESHOLD) {
-                    $productIds = $this->getLinkedProducts(-1, 0);
+            if ($batch < $totalBatch) {
+                $state['next'] = $batch + 1;
+                if (!set_transient($key, $state, HOUR_IN_SECONDS)) {
+                    throw new RuntimeException('Cannot store opening quantity preparation. Nothing sent.');
+                }
+                return ['error' => false, 'done' => false] + $progress;
+            }
 
-                    if (empty($productIds)) {
-                        return [
-                            'error'       => false,
-                            'batch'       => 1,
-                            'totalBatch'  => 1,
-                            'total'       => (int) $total,
-                            'updateCount' => (int) $updateCount,
-                            'done'        => true,
-                        ];
+            // Claim the final page once. Never submit an incomplete or previously consumed snapshot.
+            if ($batch > 1 && !delete_transient($key)) {
+                return ['error' => true, 'errorType' => 'expired'];
+            }
+            if (!$state['items']) {
+                hesabfaLogService::writeLogStr('Opening quantity: no linked item with positive stock and price. Nothing sent.');
+                return ['error' => true, 'errorType' => 'noProduct'] + $progress;
+            }
+            if ($total > self::JOB_ITEM_THRESHOLD) {
+                $job = $this->startOpeningQuantityExportJob($state['items'], $total);
+                if (!empty($job['jobPending'])) {
+                    if (!set_transient(self::openingJobKey(), $job, DAY_IN_SECONDS)) {
+                        hesabfaLogService::writeLogStr('Opening quantity job submitted. Could not cache its status.');
                     }
-
-                    $items = $productIds;
-                    return $this->startOpeningQuantityExportJob($productIds, $total);
                 }
-
-                $totalBatch = max(
-                    1,
-                    (int) ceil($total / $perPage)
-                );
+                return $job;
             }
 
-            $offset = ($batch - 1) * $perPage;
-
-            $productIds = $this->getLinkedProducts(
-                $perPage,
-                $offset
-            );
-
-            if (empty($productIds)) {
-                return [
-                    'error'       => false,
-                    'batch'       => (int) $batch,
-                    'totalBatch'  => (int) $totalBatch,
-                    'total'       => (int) $total,
-                    'updateCount' => (int) $updateCount,
-                    'done'        => true,
-                ];
+            $response = $this->saveOpeningQuantity($state['items']);
+            if (!is_object($response) || empty($response->Success)) {
+                $error = is_object($response) ? (string) ($response->ErrorMessage ?? '') : (string) $response;
+                hesabfaLogService::log(["Cannot export opening quantity. Error: {$error}"]);
+                $shareholder = stripos($error, 'shareholder') !== false || strpos($error, 'سهامدار') !== false;
+                return ['error' => true, 'errorType' => $shareholder ? 'shareholderError' : 'other'] + $progress;
             }
-
-            $items = $this->buildOpeningQuantityItems($productIds);
-
-            if (empty($items)) {
-                return [
-                    'error'       => false,
-                    'batch'       => (int) $batch,
-                    'totalBatch'  => (int) $totalBatch,
-                    'total'       => (int) $total,
-                    'updateCount' => (int) $updateCount,
-                    'done'        => $batch >= $totalBatch,
-                ];
-            }
-
-            $response = $this->saveOpeningQuantity($items);
-
-            if (
-                !is_object($response) ||
-                empty($response->Success)
-            ) {
-                $errorMessage = is_object($response)
-                    ? (string) ($response->ErrorMessage ?? '')
-                    : (string) $response;
-
-                hesabfaLogService::log([
-                    "Cannot export opening quantity. " .
-                    "Batch: {$batch}. " .
-                    "Error: {$errorMessage}"
-                ]);
-
-                if (
-                    stripos($errorMessage, 'shareholder') !== false ||
-                    mb_strpos($errorMessage, 'سهامدار') !== false
-                ) {
-                    return [
-                        'error'       => true,
-                        'errorType'   => 'shareholderError',
-                        'batch'       => (int) $batch,
-                        'totalBatch'  => (int) $totalBatch,
-                        'total'       => (int) $total,
-                        'updateCount' => (int) $updateCount,
-                    ];
-                }
-
-                return [
-                    'error'       => true,
-                    'errorType'   => 'other',
-                    'batch'       => (int) $batch,
-                    'totalBatch'  => (int) $totalBatch,
-                    'total'       => (int) $total,
-                    'updateCount' => (int) $updateCount,
-                ];
-            }
-
-            $updateCount += count($items);
-
-            return [
-                'error'       => false,
-                'batch'       => (int) $batch,
-                'totalBatch'  => (int) $totalBatch,
-                'total'       => (int) $total,
-                'updateCount' => (int) $updateCount,
-                'done'        => $batch >= $totalBatch,
-            ];
-
+            $updateCount = count($state['items']);
+            hesabfaLogService::writeLogStr("Opening quantity: successfully exported {$updateCount} items.");
+            return ['error' => false, 'done' => true, 'updateCount' => $updateCount] + $progress;
         } catch (Throwable $e) {
-
-            hesabfaLogService::log([
-                $e->getMessage()
-            ]);
-
-            return [
-                'error'       => true,
-                'batch'       => (int) $batch,
-                'totalBatch'  => (int) $totalBatch,
-                'total'       => (int) $total,
-                'updateCount' => (int) $updateCount,
-            ];
-
+            hesabfaLogService::log([$e->getMessage()]);
+            return ['error' => true, 'errorType' => 'other'];
         } finally {
-
-            self::$performanceMonitor->end(
-                'Export Opening Quantity',
-                [
-                    'count' =>
-                        isset($items) ? count($items) : 0,
-
-                    'usedJob' =>
-                        self::lastSaveUsedJob(),
-                ]
-            );
+            self::$performanceMonitor->end('Export Opening Quantity', [
+                'count' => isset($items) ? count($items) : 0, 'usedJob' => self::lastSaveUsedJob(),
+            ]);
         }
     }
 
-    private function startOpeningQuantityExportJob(array $productIds, int $total): array
+    private static function openingJobKey(): string
     {
-        $items = $this->buildOpeningQuantityItems($productIds);
+        return 'hesabfa_opening_job_' . self::productExportAccount();
+    }
 
-        if (empty($items)) {
-            return [
-                'error'       => false,
-                'batch'       => 1,
-                'totalBatch'  => 1,
-                'total'       => $total,
-                'updateCount' => 0,
-                'done'        => true,
-            ];
-        }
+    public static function pendingOpeningQuantityJob(): array
+    {
+        $job = get_transient(self::openingJobKey());
+        return is_array($job) && !empty($job['jobGuid']) ? $job : [];
+    }
 
+    private function startOpeningQuantityExportJob(array $items, int $total): array
+    {
         $jobResponse = self::$hesabfaApi->itemJobUpdateOpeningQuantity($items);
         $guid = self::$hesabfaApi->extractJobGuid($jobResponse);
 
@@ -2831,16 +2781,13 @@ class hesabfa_Admin_Functions
 
     public function checkOpeningQuantityExportJob($guid, $total, $updateCount, $expectedCount = 0): array
     {
-        $guid = (string) $guid;
-        $total = (int) $total;
-        $updateCount = (int) $updateCount;
-
-        if (empty($guid)) {
-            return [
-                'error' => true, 'errorType' => 'other', 'batch' => 1, 'totalBatch' => 1,
-                'total' => $total, 'updateCount' => $updateCount,
-            ];
+        $job = self::pendingOpeningQuantityJob();
+        if (!$job || $job['jobGuid'] !== $guid) {
+            return ['error' => true, 'errorType' => 'unknownJob'];
         }
+        $total = $job['total'];
+        $expectedCount = $job['jobItemCount'];
+        $updateCount = 0;
 
         try {
             $queryResponse = self::$hesabfaApi->jobQuery($guid);
@@ -2883,6 +2830,11 @@ class hesabfa_Admin_Functions
                     "Hesabfa Job: opening quantity job finished but job/result failed. GUID: {$guid}. Error: {$errorMessage}"
                 ]);
 
+                if (!is_object($resultResponse) || !empty($resultResponse->RetryAfter)
+                    || ($resultResponse->ErrorCode ?? '') === 'NO_RESPONSE') {
+                    return $job;
+                }
+                delete_transient(self::openingJobKey());
                 $errorType = (
                     stripos($errorMessage, 'shareholder') !== false ||
                     mb_strpos($errorMessage, 'سهامدار') !== false
@@ -2896,6 +2848,8 @@ class hesabfa_Admin_Functions
             }
 
             $updateCount += (int) $expectedCount;
+            update_option('hesabfa_use_export_product_opening_quantity', true);
+            delete_transient(self::openingJobKey());
 
             hesabfaLogService::writeLogStr(
                 "Hesabfa Job: opening quantity export job finished. GUID: {$guid}."

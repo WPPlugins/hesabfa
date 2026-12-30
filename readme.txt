@@ -4,7 +4,7 @@ Tags: accounting, woocommerce, hesabfa
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,11 @@ The optional national code / economic code / registration number / website / pho
 
 == Changelog ==
 
+= 3.1.3 =
+* Prepare opening stock in small steps and send it once. Show progress and errors, and resume the pending job after reloading.
+
 = 3.1.2 =
+* Use the original Hesabfa sales invoice number as the reference when saving or matching a sales return.
 * Exclude previously linked orders from sync with both traditional WordPress storage and WooCommerce HPOS.
 * Clear cached product, customer and order codes after removing or migrating links.
 * Count store products in one cached query and reuse the list of IDs when exporting customers or syncing orders.

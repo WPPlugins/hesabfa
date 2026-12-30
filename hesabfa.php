@@ -8,7 +8,7 @@
  * @wordpress-plugin
  * Plugin Name:       Hesabfa
  * Description:       Independent integration connecting WooCommerce to Hesabfa online accounting.
- * Version:           3.1.2
+ * Version:           3.1.3
  * Author:            hesabfa
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -23,7 +23,7 @@ if (!defined('WPINC')) {
 	die;
 }
 
-define('hesabfa_VERSION', '3.1.2');
+define('hesabfa_VERSION', '3.1.3');
 
 require_once __DIR__ . '/admin/services/HesabfaLogService.php';
 require_once __DIR__ . '/includes/class-hesabfa-loader.php';
