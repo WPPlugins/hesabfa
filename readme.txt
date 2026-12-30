@@ -4,7 +4,7 @@ Tags: accounting, woocommerce, hesabfa
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.3
+Stable tag: 3.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,11 @@ Hesabfa calls back this site's REST endpoint /wp-json/hesabfa/v1/webhook when pr
 The optional national code / economic code / registration number / website / phone fields are supported on both the block checkout (WooCommerce default) and the classic [woocommerce_checkout] shortcode checkout.
 
 == Changelog ==
+
+= 3.1.4 =
+* Restore the controls and show a warning if a product, customer, order or unlink request fails or returns an invalid response.
+* Report failed and partial customer exports. Resume a pending customer job without submitting it again.
+* Stop before the next batch on order or customer errors and avoid repeating imports when the result is unknown.
 
 = 3.1.3 =
 * Prepare opening stock in small steps and send it once. Show progress and errors, and resume the pending job after reloading.

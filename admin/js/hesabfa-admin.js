@@ -72,25 +72,14 @@
         if (!hesabfaNonce || !options.url || options.url.indexOf('admin-ajax.php') === -1) return;
         var data = options.data;
         if (typeof data === 'string') {
+            if (!options.timeout && /(^|&)action=hesabfa_admin(ExportProducts(JobStatus)?|SyncProducts)(&|$)/.test(data)) {
+                options.timeout = 150000;
+            }
             if (/(^|&)action=hesabfa_admin[A-Z]/.test(data) && data.indexOf('_ajax_nonce=') === -1) {
                 options.data = data + (data ? '&' : '') + '_ajax_nonce=' + encodeURIComponent(hesabfaNonce);
             }
         }
     });
-
-    function resumeJobIfPending(storageKey, formSelector, submitSelector, progressSelector, progressBarSelector, buttonBusyHtml, poll) {
-        const state = loadJobState(storageKey);
-        if (!state || !state.guid || !$(formSelector).length) return;
-
-        $(submitSelector).attr('disabled', 'disabled');
-        $(submitSelector).removeClass('button-primary');
-        $(submitSelector).html(buttonBusyHtml);
-        $(submitSelector + ' i.spinner').show();
-        $(progressSelector).show();
-        $(progressBarSelector).css('width', 0 + '%').attr('aria-valuenow', 0);
-
-        poll(state.guid, state.total, state.updateCount, state.expectedCount, 0);
-    }
 
     function toggleDefaultBankCode() {
         var value = $('input[name="hesabfa_payment_option"]:checked').val();
@@ -344,9 +333,34 @@
         }).fail(unknown);
     }
 
-    $(function () {
+    function requestBatch(data, done, failed) {
+        $.ajax({
+            type: 'POST', url: ajaxurl, data: data, dataType: 'json', timeout: 150000
+        }).fail(failed).done(function (res) {
+            if (!res || typeof res !== 'object' || Array.isArray(res)) return failed();
+            done(res);
+        });
+    }
 
+    function validBatch(res, batch) {
+        return typeof res.redirectUrl === 'string' && !!res.redirectUrl.trim()
+            && Number(res.batch) === batch && Number.isInteger(Number(res.totalBatch))
+            && Number(res.totalBatch) >= batch && Number.isFinite(Number(res.total))
+            && Number(res.total) >= 0 && typeof res.error === 'boolean';
+    }
+
+    function stopBatch(selector, progress, message, label) {
+        const button = $(selector);
+        button.prop('disabled', false).addClass('button-primary').text(label || button.data('originalLabel'));
+        $(progress).hide();
+        alert(message);
+    }
+
+    $(function () {
         $('#hesabfa_import_products').submit(function () {
+            const button = $('#hesabfa-import-product-submit');
+            if (button.prop('disabled')) return false;
+            button.data('originalLabel', button.text());
 
             $('#hesabfa-import-product-submit').attr('disabled', 'disabled');
             $('#hesabfa-import-product-submit').removeClass('button-primary');
@@ -362,8 +376,7 @@
         });
     });
 
-    function importProducts(batch, totalBatch, total, updateCount, attempt, waits) {
-        attempt = attempt || 0;
+    function importProducts(batch, totalBatch, total, updateCount, waits) {
         waits = waits || 0;
 
         var data = {
@@ -374,40 +387,16 @@
             'updateCount': updateCount
         };
 
-        const retry = function () {
-            if (attempt >= 5) {
-                alert('خطا در وارد کردن محصولات: درخواست چند بار با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
-                top.location.reload();
-                return;
-            }
-            setTimeout(() => {
-                importProducts(batch, totalBatch, total, updateCount, attempt + 1);
-            }, 2000);
-        };
-
-        $.post(ajaxurl, data, function (response) {
-            if ('failed' === response) {
-                alert('خطا در وارد کردن محصولات');
-                return false;
-            }
-
-            let res;
-            try {
-                res = parseAjaxResponse(response);
-            } catch (e) {
-                retry();
-                return false;
-            }
-
+        const failed = () => stopBatch('#hesabfa-import-product-submit', '#importProductsProgress',
+            'نتیجهٔ ورود کالاها مشخص نیست. پیش از تلاش دوباره، کالاها و گزارش افزونه را بررسی کنید.');
+        requestBatch(data, function (res) {
+            if (!validBatch(res, batch) || !Number.isInteger(Number(res.updateCount))) return failed();
             if (res.busy) {
-
                 if (waits >= 100) {
-                    alert('خطا در وارد کردن محصولات: سرور هنوز در حال پردازش درخواست قبلی است. لطفاً چند دقیقه بعد دوباره تلاش کنید.');
-                    top.location.reload();
-                    return false;
+                    return failed();
                 }
                 setTimeout(() => {
-                    importProducts(batch, totalBatch, total, updateCount, attempt, waits + 1);
+                    importProducts(batch, totalBatch, total, updateCount, waits + 1);
                 }, 3000);
                 return false;
             }
@@ -431,9 +420,7 @@
                 }, 1000);
                 return false;
             }
-        }).fail(function () {
-            retry();
-        });
+        }, failed);
     }
 
     const openingButton = '#hesabfa-export-product-opening-quantity-submit';
@@ -540,119 +527,89 @@
         });
     }
 
+    const contactKey = 'hesabfa_export_job_customers';
+    let contactJob = null;
+
     $(function () {
-
-        $('#hesabfa_export_customers').submit(function () {
-
-            $('#hesabfa-export-customer-submit').attr('disabled', 'disabled');
-            $('#hesabfa-export-customer-submit').removeClass('button-primary');
-            $('#hesabfa-export-customer-submit').html('<i class="ofwc-spinner"></i> خروجی مشتریان، لطفاً صبر کنید...');
-            $('#hesabfa-export-customer-submit i.spinner').show();
-
+        const form = $('#hesabfa_export_customers');
+        if (!form.length) return;
+        const button = $('#hesabfa-export-customer-submit');
+        button.data('originalLabel', button.text());
+        function start() {
+            if (button.prop('disabled')) return false;
+            button.prop('disabled', true).removeClass('button-primary')
+                .html('<i class="ofwc-spinner"></i> در حال بررسی مشتریان…');
             $('#exportCustomersProgress').show();
-            $('#exportCustomersProgressBar').css('width', 0 + '%').attr('aria-valuenow', 0);
-
-            exportCustomers(1, 1, 1, 0);
-
+            $('#exportCustomersProgressBar').css('width', '0%').attr('aria-valuenow', 0);
+            contactJob = contactJob || loadJobState(contactKey);
+            if (contactJob && contactJob.guid) {
+                checkCustomerJob(0);
+            } else {
+                contactJob = null;
+                exportCustomers(1, 1, 1, 0);
+            }
             return false;
-        });
+        }
+        form.submit(start);
+        contactJob = loadJobState(contactKey);
+        if (contactJob && contactJob.guid) start();
     });
 
-    function exportCustomers(batch, totalBatch, total, updateCount) {
-        const data = {
-            'action': 'hesabfa_adminExportCustomers',
-            'batch': batch,
-            'totalBatch': totalBatch,
-            'total': total,
-            'updateCount': updateCount
-        };
-        $.post(ajaxurl, data, function (response) {
-            if (response !== 'failed') {
-                const res = parseAjaxResponse(response);
-
-                showJobNoteIfUsed('#exportCustomersProgressBar', res.usedJob);
-
-                if (res.error && res.message) {
-                    alert(res.message);
-                }
-
-                if (res.jobPending && res.jobGuid) {
-
-                    const percent = res.jobPercent ? Math.round(res.jobPercent) : 0;
-                    $('#exportCustomersProgressBar').css('width', percent + '%').attr('aria-valuenow', percent);
-                    saveJobState('hesabfa_export_job_customers', {
-                        guid: res.jobGuid, total: res.total, updateCount: res.updateCount, expectedCount: res.jobItemCount || 0
-                    });
-                    setTimeout(() => {
-                        pollExportCustomersJob(res.jobGuid, res.total, res.updateCount, res.jobItemCount || 0, 0);
-                    }, 2000);
-                    return false;
-                }
-
-                res.batch = parseInt(res.batch);
-                if (res.batch < res.totalBatch) {
-                    let progress = (res.batch * 100) / res.totalBatch;
-                    progress = Math.round(progress);
-                    $('#exportCustomersProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
-                    exportCustomers(res.batch + 1, res.totalBatch, res.total, res.updateCount);
-                    return false;
-                } else {
-                    $('#exportCustomersProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
-                    setTimeout(() => {
-                        top.location.replace(res.redirectUrl);
-                    }, 1000);
-                    return false;
-                }
-            } else {
-                alert('خطا در استخراج مشتریان');
-                return false;
-            }
-        });
+    function stopCustomers() {
+        stopBatch('#hesabfa-export-customer-submit', '#exportCustomersProgress',
+            contactJob ? 'نتیجه هنوز مشخص نیست. برای بررسی همان درخواست، «پیگیری نتیجه» را بزنید.'
+                : 'پاسخ معتبری نرسید. پیش از ارسال دوباره، مشتریان حسابفا و گزارش افزونه را بررسی کنید.',
+            contactJob ? 'پیگیری نتیجه' : null);
     }
 
-    function pollExportCustomersJob(guid, total, updateCount, expectedCount, attempt) {
-        attempt = attempt || 0;
+    function exportCustomers(batch, totalBatch, total, updateCount) {
+        requestBatch({
+            action: 'hesabfa_adminExportCustomers', batch, totalBatch, total, updateCount
+        }, res => handleCustomers(res, batch, 0), stopCustomers);
+    }
 
-        if (attempt > 300) {
-            alert('پردازش این خروجی در حسابفا بیش از حد معمول طول کشیده است. هیچ خطایی رخ نداده و پردازش در حسابفا همچنان در حال انجام است. برای مشاهده نتیجه، همین صفحه را رفرش کنید.');
+    function checkCustomerJob(attempt) {
+        const {guid, total, updateCount, expectedCount} = contactJob;
+        requestBatch({
+            action: 'hesabfa_adminExportCustomersJobStatus', guid, total, updateCount, expectedCount
+        }, res => handleCustomers(res, 1, attempt), stopCustomers);
+    }
+
+    function handleCustomers(res, batch, attempt) {
+        const bar = $('#exportCustomersProgressBar');
+        showJobNoteIfUsed('#exportCustomersProgressBar', res.usedJob);
+        if (res.jobPending) {
+            const guid = res.jobGuid || (contactJob && contactJob.guid);
+            if (typeof guid !== 'string' || !guid.trim() || (contactJob && contactJob.guid !== guid)) return stopCustomers();
+            contactJob = {
+                guid, total: res.total, updateCount: res.updateCount,
+                expectedCount: contactJob ? contactJob.expectedCount : res.jobItemCount || 0
+            };
+            saveJobState(contactKey, contactJob);
+            const percent = Math.max(0, Math.min(100, Math.round(Number(res.jobPercent) || 0)));
+            bar.css('width', percent + '%').attr('aria-valuenow', percent);
+            if (attempt >= 300) return stopCustomers();
+            setTimeout(() => checkCustomerJob(attempt + 1), 2000);
             return;
         }
-
-        const data = {
-            'action': 'hesabfa_adminExportCustomersJobStatus',
-            'guid': guid,
-            'total': total,
-            'updateCount': updateCount,
-            'expectedCount': expectedCount
-        };
-        $.post(ajaxurl, data, function (response) {
-            const res = parseAjaxResponse(response);
-
-            showJobNoteIfUsed('#exportCustomersProgressBar', res.usedJob);
-
-            if (res.jobPending) {
-                const percent = res.jobPercent ? Math.round(res.jobPercent) : 0;
-                $('#exportCustomersProgressBar').css('width', percent + '%').attr('aria-valuenow', percent);
-                saveJobState('hesabfa_export_job_customers', {
-                    guid: guid, total: res.total || total, updateCount: res.updateCount, expectedCount: expectedCount
-                });
-                setTimeout(() => {
-                    pollExportCustomersJob(guid, res.total || total, res.updateCount, expectedCount, attempt + 1);
-                }, 2000);
-                return;
-            }
-
-            clearJobState('hesabfa_export_job_customers');
-
-            if (res.error && res.message) {
-                alert(res.message);
-            }
-
-            $('#exportCustomersProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
-            setTimeout(() => {
-                top.location.replace(res.redirectUrl);
-            }, 1000);
-        });
+        if (!validBatch(res, batch) || !Number.isInteger(Number(res.updateCount))) return stopCustomers();
+        if (contactJob) {
+            const saved = loadJobState(contactKey);
+            if (saved && saved.guid === contactJob.guid) clearJobState(contactKey);
+            contactJob = null;
+        }
+        if (res.error) {
+            if (res.message) alert(res.message);
+            top.location.replace(res.redirectUrl);
+            return;
+        }
+        const percent = Math.round(batch * 100 / res.totalBatch);
+        bar.css('width', percent + '%').attr('aria-valuenow', percent);
+        if (batch < res.totalBatch) {
+            exportCustomers(batch + 1, res.totalBatch, res.total, res.updateCount);
+        } else {
+            top.location.replace(res.redirectUrl);
+        }
     }
 
     $(function () {
@@ -687,6 +644,7 @@
     $(function () {
 
         $('#hesabfa_sync_products').submit(function () {
+            if ($('#hesabfa-sync-products-submit').prop('disabled')) return false;
 
             $('#hesabfa-sync-products-submit').attr('disabled', 'disabled');
             $('#hesabfa-sync-products-submit').removeClass('button-primary');
@@ -705,11 +663,12 @@
     function syncProducts(batch, totalBatch, total, failedUrl) {
         const data = { action: 'hesabfa_adminSyncProducts', batch, totalBatch, total };
         const failed = function () {
+            $('#syncProductsProgress').hide();
             $('#hesabfa-sync-products-submit').prop('disabled', false).addClass('button-primary').text('همسان‌سازی محصولات');
             alert('خطا در همگام‌سازی محصولات. گزارش افزونه را بررسی کنید.');
         };
         $.post(ajaxurl, data, null, 'json').done(function (res) {
-            if (!res || Number(res.batch) !== batch || !Number(res.totalBatch) || !res.redirectUrl) {
+            if (!res || !validBatch(res, batch)) {
                 failed();
                 return;
             }
@@ -727,6 +686,9 @@
     $(function () {
 
         $('#hesabfa_sync_orders').submit(function () {
+            const button = $('#hesabfa-sync-orders-submit');
+            if (button.prop('disabled')) return false;
+            button.data('originalLabel', button.text());
 
             $('#hesabfa-sync-orders-submit').attr('disabled', 'disabled');
             $('#hesabfa-sync-orders-submit').removeClass('button-primary');
@@ -742,49 +704,38 @@
         });
     });
 
-    function syncOrders(batch, totalBatch, total, updateCount) {
-        var date = $('#hesabfa_sync_order_date').val();
-        var endDate = $('#hesabfa_sync_order_end_date').val();
-
-        const data = {
-            'action': 'hesabfa_adminSyncOrders',
-            'date': date,
-            'endDate': endDate,
-            'batch': batch,
-            'totalBatch': totalBatch,
-            'total': total,
-            'updateCount': updateCount,
+    function syncOrders(batch, totalBatch, total, updateCount,
+        date = $('#hesabfa_sync_order_date').val(), endDate = $('#hesabfa_sync_order_end_date').val()) {
+        const failed = () => {
+            $('#syncOrdersStatistics').text('');
+            stopBatch('#hesabfa-sync-orders-submit', '#syncOrdersProgress',
+                'نتیجهٔ همسان‌سازی سفارش‌ها مشخص نیست. پیش از تلاش دوباره، گزارش افزونه و فاکتورهای حسابفا را بررسی کنید.');
         };
-
-        $.post(ajaxurl, data, function (response) {
-            if (response !== 'failed') {
-                const res = parseAjaxResponse(response);
-                res.batch = parseInt(res.batch);
-                if(res.batch) $('#syncOrdersStatistics').text(`پارت: ${res.batch} از ${res.totalBatch} - تعداد کل: ${res.total}`);
-                if (res.batch < res.totalBatch) {
-                    let progress = (res.batch * 100) / res.totalBatch;
-                    progress = Math.round(progress);
-                    $('#syncOrdersProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
-                    syncOrders(res.batch + 1, res.totalBatch, res.total, res.updateCount);
-                    return false;
-                } else {
-                    $('#syncOrdersProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
-                    setTimeout(() => {
-                        top.location.replace(res.redirectUrl);
-                    }, 1000);
-                    return false;
-                }
-            } else {
-                alert('خطا در همگام سازی سفارشات');
-                return false;
+        requestBatch({
+            action: 'hesabfa_adminSyncOrders', date, endDate, batch, totalBatch, total, updateCount
+        }, function (res) {
+            if (res.error === 'inputDateError' || res.error === 'fiscalYearError') {
+                if (typeof res.redirectUrl !== 'string' || !res.redirectUrl) return failed();
+                top.location.replace(res.redirectUrl);
+                return;
             }
-        });
+            if (!validBatch(res, batch) || res.error || !Number.isInteger(Number(res.updateCount))) return failed();
+            $('#syncOrdersStatistics').text('بخش ' + batch + ' از ' + res.totalBatch + '، تعداد کل ' + res.total);
+            const progress = Math.round(batch * 100 / res.totalBatch);
+            $('#syncOrdersProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
+            if (batch < res.totalBatch) {
+                syncOrders(batch + 1, res.totalBatch, res.total, res.updateCount, date, endDate);
+            } else {
+                top.location.replace(res.redirectUrl);
+            }
+        }, failed);
     }
 
     $(function () {
 
         $('#hesabfa_update_products').submit(function () {
             const button = $('#hesabfa-update-products-submit');
+            if (button.prop('disabled')) return false;
             const originalLabel = button.html();
             button.prop('disabled', true).removeClass('button-primary')
                 .html('<i class="ofwc-spinner"></i> بروزرسانی محصولات...');
@@ -809,23 +760,27 @@
             'totalBatch': totalBatch,
             'total': total
         };
-        $.post(ajaxurl, data, function (res) {
+        requestBatch(data, function (res) {
             if (res.error) {
                 showError(res.message || `به‌روزرسانی محصولات در دستهٔ ${res.batch} از ${res.totalBatch} متوقف شد. لاگ افزونه را بررسی کنید.`);
                 return;
             }
 
-            if (res.batch < res.totalBatch) {
-                const progress = Math.round((res.batch * 100) / res.totalBatch);
+            if (!validBatch(res, batch)) {
+                showError('پاسخ معتبری نرسید. پیش از تلاش دوباره، کالاهای حسابفا و گزارش افزونه را بررسی کنید.');
+                return;
+            }
+            if (batch < res.totalBatch) {
+                const progress = Math.round((batch * 100) / res.totalBatch);
                 $('#updateProductsProgressBar').css('width', progress + '%').attr('aria-valuenow', progress);
-                updateProducts(res.batch + 1, res.totalBatch, res.total, showError);
+                updateProducts(batch + 1, res.totalBatch, res.total, showError);
                 return;
             }
 
             $('#updateProductsProgressBar').css('width', 100 + '%').attr('aria-valuenow', 100);
             top.location.replace(res.redirectUrl);
-        }, 'json').fail(function (xhr) {
-            const status = xhr.status ? ` (HTTP ${xhr.status})` : '';
+        }, function (xhr) {
+            const status = xhr && xhr.status ? ` (HTTP ${xhr.status})` : '';
             showError(`دریافت پاسخ دستهٔ ${batch} به‌روزرسانی محصولات ناموفق بود${status}.`);
         });
     }
@@ -1096,6 +1051,9 @@
         });
 
         $('#hesabfa-remove-links-submit').click(function () {
+            const button = $(this);
+            if (button.hasClass('disabled')) return false;
+            const label = button.text();
             var objectType = $('#hesabfa-remove-links-type').val();
             var mode = $('input[name="hesabfa-remove-links-mode"]:checked').val();
             var fromId = $('#hesabfa-remove-links-from').val();
@@ -1120,7 +1078,7 @@
                 return false;
             }
 
-            $('#hesabfa-remove-links-submit').addClass('disabled');
+            button.addClass('disabled').attr('aria-disabled', 'true');
             $('#hesabfa-remove-links-submit').html('در حال حذف...');
 
             var data = {
@@ -1131,23 +1089,16 @@
                 'toId': toId
             };
 
-            $.post(ajaxurl, data, function (response) {
-                $('#hesabfa-remove-links-submit').removeClass('disabled');
-                $('#hesabfa-remove-links-submit').html('حذف لینک ها');
-
-                var res = null;
-                try {
-                    res = parseAjaxResponse(response);
-                } catch (e) {
-                    res = null;
-                }
-
-                if (res && res.success) {
-                    alert('عملیات با موفقیت انجام شد. تعداد ' + res.deleted + ' ارتباط حذف شد.');
-                } else {
-                    alert('خطا در هنگام حذف ارتباطات.');
-                }
-            });
+            const reset = () => button.removeClass('disabled').removeAttr('aria-disabled').text(label);
+            const failed = () => {
+                reset();
+                alert('حذف ارتباط‌ها تأیید نشد. پیش از تلاش دوباره، ارتباط‌ها و گزارش افزونه را بررسی کنید.');
+            };
+            requestBatch(data, function (res) {
+                if (res.success !== true || !Number.isInteger(res.deleted) || res.deleted < 0) return failed();
+                reset();
+                alert('عملیات با موفقیت انجام شد. تعداد ' + res.deleted + ' ارتباط حذف شد.');
+            }, failed);
 
             return false;
         });
@@ -1440,13 +1391,6 @@
 
     });
 
-    $(function resumeOtherJobs() {
-        resumeJobIfPending(
-            'hesabfa_export_job_customers', '#hesabfa_export_customers', '#hesabfa-export-customer-submit',
-            '#exportCustomersProgress', '#exportCustomersProgressBar',
-            '<i class="ofwc-spinner"></i> خروجی مشتریان، لطفاً صبر کنید...', pollExportCustomersJob
-        );
-    });
 })(jQuery);
 
 jQuery(function ($) {

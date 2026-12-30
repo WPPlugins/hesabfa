@@ -3115,12 +3115,12 @@ class hesabfa_Admin_Functions
         return $linked;
     }
 
-    private function saveCustomerBatch(array $customer_ids, &$updateCount): void
+    private function saveCustomerBatch(array $customer_ids, &$updateCount): bool
     {
         $items = $this->buildContactsFromCustomerIds($customer_ids);
 
-        if (empty($items)) {
-            return;
+        if (empty($items) || count($items) !== count($customer_ids)) {
+            return false;
         }
 
         $response = $this->saveContacts($items);
@@ -3131,18 +3131,19 @@ class hesabfa_Admin_Functions
             if ($linked < count($items)) {
                 hesabfaLogService::log(["Export customers: sent " . count($items) . " contact(s) but linked $linked."]);
             }
-        } else {
-            hesabfaLogService::log(["Export customers batch failed: " . hesabfa_Api::errorText($response)]);
+            return $linked === count($items);
         }
+        hesabfaLogService::log(["Export customers batch failed: " . hesabfa_Api::errorText($response)]);
+        return false;
     }
 
     private function startCustomerExportJob(array $customerIds, int $total): array
     {
         $items = $this->buildContactsFromCustomerIds($customerIds);
 
-        if (empty($items)) {
+        if (count($items) !== count($customerIds) || empty($items)) {
             return [
-                'error'       => false,
+                'error'       => true,
                 'batch'       => 1,
                 'totalBatch'  => 1,
                 'total'       => $total,
@@ -3332,10 +3333,10 @@ class hesabfa_Admin_Functions
             }
 
             $itemCount = count($customer_ids);
-            $this->saveCustomerBatch($customer_ids, $updateCount);
+            $complete = $this->saveCustomerBatch($customer_ids, $updateCount);
 
             return [
-                'error'       => false,
+                'error'       => !$complete,
                 'batch'       => (int)$batch,
                 'totalBatch'  => (int)$totalBatch,
                 'total'       => (int)$total,
